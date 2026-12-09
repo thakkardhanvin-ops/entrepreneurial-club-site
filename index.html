@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Young Entrepreneurs Society (YES), a student-run club for turning business ideas into projects. Meet the team, see club milestones, and find out how to get involved.">
-  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Explore Young Entrepreneurs Society (YES), a student-run club for turning business ideas into projects. See our Hult Future Leaders Challenge pitch, meet the team, and get involved.">
+  <meta name="theme-color" content="#f7f8f2">
   <meta name="referrer" content="no-referrer">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Young Entrepreneurs Society (YES)">
@@ -38,6 +38,7 @@
         <img src="assets/yes-logo.webp" width="640" height="640" alt="Young Entrepreneurs Society (YES)">
       </a>
       <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
         <a href="#story">Story</a>
         <a href="#members">Members</a>
         <a href="#achievements">Achievements</a>
@@ -48,18 +49,27 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero frame" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow" data-club-name>Young Entrepreneurs Society</p>
-        <h1 id="hero-title">Every venture starts with <em>an idea.</em></h1>
-        <p class="hero-intro" id="hero-intro">A community for exploring business ideas and learning how to turn them into projects.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#contact">Get involved</a>
-          <a class="text-link" href="#story">Explore the club</a>
+    <section class="hero-band" aria-labelledby="hero-title">
+      <div class="hero frame">
+        <div class="hero-copy">
+          <p class="eyebrow" data-club-name>Young Entrepreneurs Society</p>
+          <h1 id="hero-title">Every venture starts with <em>an idea.</em></h1>
+          <p class="hero-intro" id="hero-intro">A community for exploring business ideas and learning how to turn them into projects.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">Explore our projects</a>
+            <a class="text-link" href="#contact">Get involved</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <img src="assets/paper-plane.webp" width="1200" height="800" alt="" fetchpriority="high">
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <img src="assets/paper-plane.webp" width="1200" height="800" alt="" fetchpriority="high">
+    </section>
+
+    <section class="projects section" id="projects" aria-labelledby="projects-title">
+      <div class="frame">
+        <h2 id="projects-title">Past projects</h2>
+        <div class="project-list" id="project-list"></div>
       </div>
     </section>
 
@@ -83,7 +93,7 @@
       <div class="frame milestones-inner">
         <div>
           <p class="eyebrow">Achievements</p>
-          <h2 id="achievements-title">What we’ve built</h2>
+          <h2 id="achievements-title">Club milestones</h2>
         </div>
         <div id="achievement-list"></div>
       </div>
@@ -107,7 +117,7 @@
         <div class="contact-actions" id="contact-actions"></div>
       </div>
     </section>
-    <noscript><p class="frame noscript">Enable JavaScript to see the club story, member profiles, achievements, and links.</p></noscript>
+    <noscript><p class="frame noscript">Enable JavaScript to see the club projects, founding story, member profiles, and links.</p></noscript>
   </main>
 
   <footer class="site-footer">

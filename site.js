@@ -26,6 +26,10 @@ function webUrl(value) {
   }
 }
 
+function imageSource(value) {
+  return webUrl(value) || (/^assets\/[\w./-]+$/.test(value) ? value : "");
+}
+
 function link(label, href, className) {
   const anchor = element("a", className, label);
   anchor.href = href;
@@ -45,6 +49,56 @@ document.getElementById("hero-title").replaceChildren(
 );
 document.getElementById("hero-intro").textContent = content.introduction;
 
+function renderProject(project) {
+  const card = element("article", "project-card");
+  const src = imageSource(project.image?.src);
+  if (src) {
+    const figure = element("figure", "project-media");
+    const image = element("img");
+    image.alt = project.image.alt || project.title;
+    image.loading = "lazy";
+    image.decoding = "async";
+    if (project.image.width > 0 && project.image.height > 0) {
+      image.width = project.image.width;
+      image.height = project.image.height;
+    }
+    image.addEventListener("error", () => figure.remove(), { once: true });
+    image.src = src;
+    figure.append(image);
+    if (project.image.caption) figure.append(element("figcaption", "", project.image.caption));
+    card.append(figure);
+  }
+
+  const body = element("div", "project-body");
+  const copy = element("div", "project-copy");
+  if (project.context) copy.append(element("p", "eyebrow", project.context));
+  copy.append(element("h3", "project-title", project.title));
+  if (project.summary) copy.append(element("p", "project-summary", project.summary));
+  if (project.details) copy.append(element("p", "", project.details));
+  const source = webUrl(project.url);
+  if (source) copy.append(link(project.linkLabel || "Read more about " + project.title, source, "text-link project-link"));
+  body.append(copy);
+
+  const team = (project.team ?? []).filter((name) => name.trim());
+  if (team.length) {
+    const credits = element("div", "project-credits");
+    const names = element("ul", "project-team");
+    names.append(...team.map((name) => element("li", "", name)));
+    credits.append(element("h4", "", project.teamName || "Project team"), names);
+    body.append(credits);
+  }
+  card.append(body);
+  return card;
+}
+
+const projectList = document.getElementById("project-list");
+const projects = (content.projects ?? []).filter((project) => project.title?.trim());
+if (projects.length) {
+  projectList.append(...projects.map(renderProject));
+} else {
+  projectList.append(emptyState("Projects coming soon"));
+}
+
 const story = document.getElementById("story-content");
 if (content.story.founded) {
   story.append(element("p", "founding-date", "Founded " + content.story.founded));
@@ -60,7 +114,7 @@ function renderMember(member) {
   const card = element("li", "member-card");
   const placeholder = element("span", "photo-empty", "Photo coming soon");
   const photo = element("div", "member-photo");
-  const source = webUrl(member.photo) || (/^assets\/[\w./-]+$/.test(member.photo) ? member.photo : "");
+  const source = imageSource(member.photo);
   if (source) {
     const image = element("img");
     image.alt = member.photoAlt || "Portrait of " + member.name;

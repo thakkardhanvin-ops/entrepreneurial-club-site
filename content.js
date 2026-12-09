@@ -15,6 +15,26 @@ window.clubContent = {
     ],
   },
 
+  projects: [
+    {
+      title: "NINJAGO: Unlock the Legend",
+      context: "Hult Future Leaders Challenge · 2026",
+      summary: "Team North Star proposed a LEGO NINJAGO Legends and Coca-Cola collaboration. Seven hand-drawn character cans would give fans a lower-cost way to collect something from the series.",
+      details: "A QR experience would let fans take a personality quiz, customise a ninja, and unlock a digital trading card. The team proposed a 12-week retail pilot to test sales, margins, and fan engagement before expanding.",
+      teamName: "Team North Star",
+      team: ["Dhanvin", "Janvi", "Hansika", "Jenny", "Lavanya", "Bhavishna"],
+      image: {
+        src: "assets/northstar-cans.webp",
+        width: 1298,
+        height: 486,
+        alt: "Seven hand-drawn NINJAGO character cans, with Master Wu in the centre",
+        caption: "Team North Star’s original packaging artwork from the pitch deck.",
+      },
+      url: "https://www.linkedin.com/posts/dhanvin-thakkar-a12326450_hultglobalfutureleaderschallenge-teamnorthstar-activity-7532382784661762048-yXnw/",
+      linkLabel: "Read the team’s LinkedIn post",
+    },
+  ],
+
   memberGroups: [
     { title: "Founding members", members: [] },
     { title: "Club members", members: [] },
