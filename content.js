@@ -19,8 +19,8 @@ window.clubContent = {
 
   projects: [
     {
-      title: "NINJAGO: Unlock the Legend",
-      context: "Hult Future Leaders Challenge · 2026",
+      title: "Hult Global Future Leaders Challenge",
+      context: "NINJAGO: Unlock the Legend · 2026",
       summary: "Team North Star pitched a LEGO NINJAGO Legends and Coca-Cola collaboration to give fans a lower-cost way to collect something from the series.",
       beats: [
         { title: "Collectible cans", detail: "Seven hand-drawn character designs, including six lime cans and a Master Wu Diet Coke can." },
@@ -42,9 +42,9 @@ window.clubContent = {
     },
     {
       id: "sanjay",
-      title: "SANJAY",
-      context: "IGNICIÓN 2026 · The Innovation Conclave",
-      summary: "Team Maverick developed a decentralised disaster-management prototype to help relief camps coordinate requests and supplies when communications break down.",
+      title: "IGNICIÓN 2026 International Innovation Competition",
+      context: "SANJAY · The Innovation Conclave",
+      summary: "Team Maverick developed SANJAY, a decentralised disaster-management prototype to help relief camps coordinate requests and supplies when communications break down.",
       details: "Representing Billabong High International School, Vadodara, the team took first place in Senior Disruptive Innovation and won the ₹10,000 overall Senior Division first cash prize in the online segment. The international competition brought together teams from India, the UAE, the Philippines and Vietnam across two rounds of evaluation.",
       beats: [
         { title: "Coordination during outages", detail: "SANJAY is designed to let relief camps log urgent requests and track supplies while disconnected, then share updates with coordinators when connections return." },
@@ -125,7 +125,7 @@ window.clubContent = {
   testimonials: [],
 
   resources: [
-    { title: "Club documents", type: "Google Docs", url: "" },
+    { title: "YES Club Guide", type: "Google Docs", url: "https://docs.google.com/document/d/1cBcMGidLGyx4pl63eBKZCWgIujxGrrITnXfs02X5Y5M/edit?tab=t.0" },
     { title: "Interest form", type: "Google Forms", purpose: "join", url: "" },
   ],
 
