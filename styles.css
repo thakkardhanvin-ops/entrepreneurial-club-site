@@ -183,6 +183,8 @@ h3 { font-size: 1.15rem; letter-spacing: -.02em; line-height: 1.3; }
 }
 .project-gallery .project-media { overflow: clip; border-radius: .65rem; }
 .project-gallery img { aspect-ratio: 4 / 3; object-fit: contain; }
+#sanjay > .project-media { background: #c1def0; }
+#sanjay .project-gallery img { aspect-ratio: 16 / 9; }
 .project-gallery + .project-link { margin-top: 1rem; }
 .project-body {
   display: grid;

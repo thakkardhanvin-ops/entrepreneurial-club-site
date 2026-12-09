@@ -41,6 +41,34 @@ window.clubContent = {
       presentation: "assets/northstar-hult-presentation.pdf",
     },
     {
+      id: "sanjay",
+      title: "SANJAY",
+      context: "IGNICIÓN 2026 · The Innovation Conclave",
+      summary: "Team Maverick developed a decentralised disaster-management prototype to help relief camps coordinate requests and supplies when communications break down.",
+      details: "Representing Billabong High International School, Vadodara, the team took first place in Senior Disruptive Innovation and won the ₹10,000 overall Senior Division first cash prize in the online segment. The international competition brought together teams from India, the UAE, the Philippines and Vietnam across two rounds of evaluation.",
+      beats: [
+        { title: "Coordination during outages", detail: "SANJAY is designed to let relief camps log urgent requests and track supplies while disconnected, then share updates with coordinators when connections return." },
+        { title: "Product development", detail: "Bhavishna Vuyyuru and Janvi Drolia worked with Dhairya Desai and Avirbhav Dubey to challenge assumptions, identify gaps and assess how the idea could work in the field and scale to more communities." },
+        { title: "Entrepreneurial strategy", detail: "Bhavishna and Janvi led the business strategy and competitive pitch. They defined the project’s value, explained where it could be used in practice and showed what it could mean for relief teams and the people they serve." },
+      ],
+      teamName: "Team Maverick",
+      team: ["Bhavishna Vuyyuru", "Janvi Drolia", "Dhairya Desai", "Avirbhav Dubey"],
+      image: {
+        src: "assets/sanjay-cover.webp",
+        width: 1280,
+        height: 720,
+        alt: "SANJAY’s opening slide, ‘When the towers went quiet’, with a broken signal line and blue concentric rings",
+        caption: "The opening slide from Team Maverick’s SANJAY presentation.",
+      },
+      gallery: [
+        { src: "assets/sanjay-camp-network.webp", width: 960, height: 540, alt: "Presentation diagram showing three relief camps connected to a coordination centre", caption: "How relief camps keep working and share updates with coordinators." },
+        { src: "assets/sanjay-request-flow.webp", width: 960, height: 540, alt: "Presentation diagram tracing a relief request through eight steps", caption: "A relief request from initial report to delivery and synchronisation." },
+      ],
+      url: "https://drive.google.com/file/d/17nHgbUNuSEVSnOxREKW3gHok5iBtlvyZ/view",
+      linkLabel: "Watch the project video (Google Drive)",
+      presentation: "assets/sanjay-presentation.pdf",
+    },
+    {
       id: "arpan-field-visit",
       title: "Field visit to Arpan Charitable Trust",
       context: "Grade 11 Commerce Activity",
@@ -84,7 +112,16 @@ window.clubContent = {
     },
   ],
 
-  achievements: [],
+  achievements: [
+    {
+      title: "International First Place at IGNICIÓN 2026",
+      date: "December 2026",
+      issuer: "IGNICIÓN 2026 · The Innovation Conclave",
+      summary: "Team Maverick won first place in Senior Disruptive Innovation and the ₹10,000 overall Senior Division first cash prize for SANJAY. The team included Bhavishna Vuyyuru, Janvi Drolia, Dhairya Desai and Avirbhav Dubey.",
+      url: "assets/ignicion-2026-senior-cash-prizes.pdf",
+      linkLabel: "View the senior cash prize results (PDF)",
+    },
+  ],
   testimonials: [],
 
   resources: [

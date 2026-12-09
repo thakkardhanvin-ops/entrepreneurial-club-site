@@ -30,6 +30,10 @@ function imageSource(value) {
   return webUrl(value) || (/^assets\/[\w./-]+$/.test(value) ? value : "");
 }
 
+function documentUrl(value) {
+  return webUrl(value) || (/^assets\/[\w-]+\.pdf$/i.test(value) ? value : "");
+}
+
 function link(label, href, className) {
   const anchor = element("a", className, label);
   anchor.href = href;
@@ -121,8 +125,7 @@ function renderProject(project) {
   const sourceLink = source
     ? link(project.linkLabel || "Read more about " + project.title, source, "text-link project-link")
     : null;
-  const presentation = webUrl(project.presentation)
-    || (/^assets\/[\w-]+\.pdf$/i.test(project.presentation) ? project.presentation : "");
+  const presentation = documentUrl(project.presentation);
   const linksInCredits = Boolean(beats.length || presentation);
   if (sourceLink && !linksInCredits) copy.append(sourceLink);
   body.append(copy);
@@ -246,8 +249,8 @@ if (milestones.length) {
     row.append(element("h3", "", entry.title));
     if (entry.issuer) row.append(element("p", "muted", entry.issuer));
     if (entry.summary) row.append(element("p", "", entry.summary));
-    const url = webUrl(entry.url);
-    if (url) row.append(link("Read more about " + entry.title, url, "text-link"));
+    const url = documentUrl(entry.url);
+    if (url) row.append(link(entry.linkLabel || "Read more about " + entry.title, url, "text-link"));
     list.append(row);
   }
   achievements.append(list);
