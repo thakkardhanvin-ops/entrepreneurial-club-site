@@ -43,7 +43,10 @@ function link(label, href, className) {
 const fullClubName = content.clubInitials
   ? `${content.clubName} (${content.clubInitials})`
   : content.clubName;
-document.title = fullClubName + " | Ideas, Projects & Members";
+const titleName = content.clubInitials ? `${content.clubInitials} Club` : content.clubName;
+document.title = content.schoolName
+  ? `${titleName} | ${content.schoolName}`
+  : `${fullClubName} | Ideas, Projects & Members`;
 document.querySelectorAll("[data-club-name]").forEach((node) => {
   node.textContent = content.clubName;
 });
