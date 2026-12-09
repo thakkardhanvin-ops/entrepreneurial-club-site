@@ -1,0 +1,173 @@
+"use strict";
+
+const content = window.clubContent;
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function emptyState(title, detail) {
+  const box = element("div", "empty-state");
+  box.append(element("p", "empty-title", title));
+  if (detail) box.append(element("p", "muted", detail));
+  return box;
+}
+
+function webUrl(value) {
+  try {
+    const url = new URL(value);
+    if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) return "";
+    return url.href;
+  } catch {
+    return "";
+  }
+}
+
+function link(label, href, className) {
+  const anchor = element("a", className, label);
+  anchor.href = href;
+  return anchor;
+}
+
+document.title = content.clubName + " | Ideas, Projects & Members";
+document.querySelectorAll("[data-club-name]").forEach((node) => {
+  node.textContent = content.clubName;
+});
+document.getElementById("hero-title").replaceChildren(
+  document.createTextNode(content.headline + " "),
+  element("em", "", content.headlineAccent),
+);
+document.getElementById("hero-intro").textContent = content.introduction;
+
+const story = document.getElementById("story-content");
+if (content.story.founded) {
+  story.append(element("p", "founding-date", "Founded " + content.story.founded));
+}
+const paragraphs = content.story.paragraphs.filter((paragraph) => paragraph.trim());
+if (paragraphs.length) {
+  story.append(...paragraphs.map((paragraph) => element("p", "", paragraph)));
+} else {
+  story.append(emptyState("Founding story coming soon", "We’ll share how the club started and what brought its founding members together."));
+}
+
+function renderMember(member) {
+  const card = element("li", "member-card");
+  const placeholder = element("span", "photo-empty", "Photo coming soon");
+  const photo = element("div", "member-photo");
+  const source = webUrl(member.photo) || (/^assets\/[\w./-]+$/.test(member.photo) ? member.photo : "");
+  if (source) {
+    const image = element("img");
+    image.alt = member.photoAlt || "Portrait of " + member.name;
+    image.width = 400;
+    image.height = 300;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => image.replaceWith(placeholder), { once: true });
+    image.src = source;
+    photo.append(image);
+  } else {
+    photo.append(placeholder);
+  }
+  const info = element("div", "member-info");
+  info.append(
+    element("h4", "", member.name),
+    element("p", "muted", member.role || "Role coming soon"),
+  );
+  card.append(photo, info);
+  return card;
+}
+
+const groups = document.getElementById("member-groups");
+for (const group of content.memberGroups) {
+  const section = element("section", "member-group");
+  section.append(element("h3", "", group.title));
+  const members = group.members.filter((member) => member.name?.trim());
+  if (members.length) {
+    const list = element("ul", "member-grid");
+    list.append(...members.map(renderMember));
+    section.append(list);
+  } else {
+    section.append(emptyState("Profiles coming soon", "Names, roles, and photos will appear here as profiles are added."));
+  }
+  groups.append(section);
+}
+
+const achievements = document.getElementById("achievement-list");
+const milestones = content.achievements.filter((entry) => entry.title?.trim());
+if (milestones.length) {
+  const list = element("ul", "achievement-items");
+  for (const entry of milestones) {
+    const row = element("li");
+    if (entry.date) row.append(element("p", "achievement-date", entry.date));
+    row.append(element("h3", "", entry.title));
+    if (entry.issuer) row.append(element("p", "muted", entry.issuer));
+    if (entry.summary) row.append(element("p", "", entry.summary));
+    const url = webUrl(entry.url);
+    if (url) row.append(link("Read more about " + entry.title, url, "text-link"));
+    list.append(row);
+  }
+  achievements.append(list);
+} else {
+  achievements.append(emptyState("No achievements published yet", "Club projects, events, and milestones will be shared here."));
+}
+
+const testimonials = (content.testimonials ?? []).filter(
+  (entry) => entry.quote?.trim() && entry.name?.trim(),
+);
+if (testimonials.length) {
+  const testimonialList = document.getElementById("testimonial-list");
+  for (const entry of testimonials) {
+    const item = element("li");
+    const figure = element("figure");
+    const quote = element("blockquote");
+    const attribution = element("figcaption");
+    quote.append(element("p", "", entry.quote));
+    attribution.append(element("strong", "", entry.name));
+    if (entry.role) attribution.append(element("span", "muted", entry.role));
+    figure.append(quote, attribution);
+    item.append(figure);
+    testimonialList.append(item);
+  }
+  document.getElementById("testimonials").hidden = false;
+}
+
+const resourceList = document.getElementById("resource-list");
+let interestFormUrl = "";
+for (const resource of content.resources) {
+  const row = element("li", "resource-row");
+  const label = element("div", "resource-label");
+  const url = webUrl(resource.url);
+  if (!interestFormUrl && resource.purpose === "join" && url.startsWith("https://")) {
+    interestFormUrl = url;
+  }
+  label.append(
+    url ? link(resource.title, url, "resource-title") : element("span", "resource-title", resource.title),
+    element("span", "muted", resource.type),
+  );
+  row.append(label);
+  if (!url) row.append(element("span", "status", "Link coming soon"));
+  resourceList.append(row);
+}
+if (!resourceList.children.length) {
+  const row = element("li");
+  row.append(emptyState("Resource links coming soon"));
+  resourceList.append(row);
+}
+
+document.getElementById("contact-message").textContent = content.contact.message;
+const contact = document.getElementById("contact-actions");
+const email = content.contact.email.trim();
+if (interestFormUrl) {
+  contact.append(link("Open the interest form", interestFormUrl, "button primary"));
+}
+if (/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) {
+  const emailLink = link(email, "mailto:" + email, interestFormUrl ? "text-link" : "button primary");
+  emailLink.setAttribute("aria-label", "Email the club at " + email);
+  contact.append(emailLink);
+}
+if (!contact.children.length) {
+  contact.append(element("p", "status", "Club email and interest form coming soon"));
+}
