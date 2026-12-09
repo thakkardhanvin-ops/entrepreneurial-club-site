@@ -54,7 +54,10 @@ window.clubContent = {
       ],
     },
     { title: "Club members", members: [] },
-    { title: "Mentors & advisors", members: [] },
+    {
+      title: "Mentors & advisors",
+      members: [{ name: "Priyanka Ma’am", role: "Mentor" }],
+    },
   ],
 
   achievements: [],
