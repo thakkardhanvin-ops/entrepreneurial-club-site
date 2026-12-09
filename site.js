@@ -266,9 +266,11 @@ if (interestFormUrl) {
   contact.append(link("Open the interest form", interestFormUrl, "button primary"));
 }
 if (/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) {
-  const emailLink = link(email, "mailto:" + email, interestFormUrl ? "text-link" : "button primary");
+  const mailto = "mailto:" + email;
+  const emailLink = link(email, mailto, interestFormUrl ? "text-link" : "button primary");
   emailLink.setAttribute("aria-label", "Email the club at " + email);
   contact.append(emailLink);
+  document.getElementById("footer-email")?.append(link(email, mailto, "footer-email-link"));
 }
 if (!contact.children.length) {
   contact.append(element("p", "status", "Club email and interest form coming soon"));
