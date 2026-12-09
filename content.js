@@ -6,6 +6,8 @@ window.clubContent = {
   headlineAccent: "an idea.",
   introduction: "A community for exploring business ideas and learning how to turn them into projects.",
 
+  upcoming: { title: "", date: "", audience: "", url: "", linkLabel: "" },
+
   story: {
     founded: "",
     paragraphs: [
@@ -66,19 +68,19 @@ window.clubContent = {
     {
       title: "Founding members",
       members: [
-        { name: "Bhavishna", role: "Chief Executive" },
-        { name: "Dhanvin", role: "Chief of Strategy" },
-        { name: "Lavanya", role: "Chief of Collaboration" },
-        { name: "Hansika", role: "Chief of Operations" },
-        { name: "Khushi", role: "Chief Venture Partner" },
-        { name: "Janvi", role: "Chief of Marketing" },
-        { name: "Mayur", role: "Chief of Technology" },
+        { name: "Bhavishna", role: "Chief Executive", bio: "", photo: "" },
+        { name: "Dhanvin", role: "Chief of Strategy", bio: "", photo: "" },
+        { name: "Lavanya", role: "Chief of Collaboration", bio: "", photo: "" },
+        { name: "Hansika", role: "Chief of Operations", bio: "", photo: "" },
+        { name: "Khushi", role: "Chief Venture Partner", bio: "", photo: "" },
+        { name: "Janvi", role: "Chief of Marketing", bio: "", photo: "" },
+        { name: "Mayur", role: "Chief of Technology", bio: "", photo: "" },
       ],
     },
     { title: "Club members", members: [] },
     {
       title: "Mentors & advisors",
-      members: [{ name: "Priyanka Ma’am", role: "Mentor" }],
+      members: [{ name: "Priyanka Ma’am", role: "Mentor", bio: "", photo: "" }],
     },
   ],
 

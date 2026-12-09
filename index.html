@@ -15,7 +15,7 @@
   <title>Young Entrepreneurs Society (YES) | Ideas, Projects &amp; Members</title>
   <link rel="canonical" href="https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/">
   <link rel="icon" href="assets/club-icon.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=20261209-footer">
+  <link rel="stylesheet" href="styles.css?v=20261209-profiles">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -27,8 +27,8 @@
     "description": "A community for exploring business ideas and learning how to turn them into projects."
   }
   </script>
-  <script src="content.js?v=20261209-contact" defer></script>
-  <script src="site.js?v=20261209-footer" defer></script>
+  <script src="content.js?v=20261209-profiles" defer></script>
+  <script src="site.js?v=20261209-profiles" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,6 +64,14 @@
           <img src="assets/paper-plane.webp" width="1200" height="800" alt="" fetchpriority="high">
         </div>
       </div>
+      <section class="upcoming frame" aria-labelledby="upcoming-title">
+        <div class="upcoming-card">
+          <h2 id="upcoming-title">What’s next</h2>
+          <div class="upcoming-detail" id="upcoming-detail">
+            <p class="muted">No upcoming events announced yet.</p>
+          </div>
+        </div>
+      </section>
     </section>
 
     <section class="projects section" id="projects" aria-labelledby="projects-title">
@@ -119,6 +127,13 @@
     </section>
     <noscript><p class="frame noscript">Enable JavaScript to see the club projects, founding story, member profiles, and links.</p></noscript>
   </main>
+
+  <dialog class="member-profile" id="member-profile" aria-labelledby="member-profile-name">
+    <form method="dialog">
+      <button class="button profile-close" type="submit" autofocus>Close</button>
+    </form>
+    <div id="member-profile-content"></div>
+  </dialog>
 
   <footer class="site-footer" id="footer">
     <div class="frame">

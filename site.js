@@ -49,6 +49,19 @@ document.getElementById("hero-title").replaceChildren(
 );
 document.getElementById("hero-intro").textContent = content.introduction;
 
+const upcoming = content.upcoming;
+if (upcoming?.title?.trim()) {
+  const details = document.getElementById("upcoming-detail");
+  const eventName = element("h3", "", upcoming.title);
+  const eventInfo = [upcoming.date?.trim(), upcoming.audience?.trim()].filter(Boolean).join(" · ");
+  const eventUrl = webUrl(upcoming.url);
+  details.replaceChildren(eventName);
+  if (eventInfo) details.append(element("p", "muted", eventInfo));
+  details.append(eventUrl
+    ? link(upcoming.linkLabel?.trim() || "Event details", eventUrl, "text-link")
+    : link("Ask about this event", "#contact", "text-link"));
+}
+
 function renderProjectImage(media, title) {
   const src = imageSource(media?.src);
   if (!src) return null;
@@ -155,9 +168,10 @@ if (paragraphs.length) {
   story.append(emptyState("Founding story coming soon", "We’ll share how the club started and what brought its founding members together."));
 }
 
-function renderMember(member) {
-  const card = element("li", "member-card");
-  const placeholder = element("span", "photo-empty", "Photo coming soon");
+function renderMemberPhoto(member) {
+  const initials = member.name.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+  const placeholder = element("span", "photo-initials", initials);
+  placeholder.setAttribute("aria-hidden", "true");
   const photo = element("div", "member-photo");
   const source = imageSource(member.photo);
   if (source) {
@@ -173,27 +187,52 @@ function renderMember(member) {
   } else {
     photo.append(placeholder);
   }
+  return photo;
+}
+
+const memberProfile = document.getElementById("member-profile");
+const memberProfileContent = document.getElementById("member-profile-content");
+
+function renderMember(member) {
+  const card = element("li", "member-card");
   const info = element("div", "member-info");
   info.append(
     element("h4", "", member.name),
     element("p", "muted", member.role || "Role coming soon"),
   );
-  card.append(photo, info);
+  const open = element("button", "member-open", "View profile");
+  open.type = "button";
+  open.setAttribute("aria-label", "View profile for " + member.name);
+  open.setAttribute("aria-haspopup", "dialog");
+  open.setAttribute("aria-controls", memberProfile.id);
+  open.addEventListener("click", () => {
+    const heading = element("div", "profile-heading");
+    const identity = element("div");
+    const name = element("h2", "", member.name);
+    name.id = "member-profile-name";
+    identity.append(name);
+    if (member.role?.trim()) identity.append(element("p", "muted", member.role));
+    heading.append(renderMemberPhoto(member), identity);
+    memberProfileContent.replaceChildren(heading);
+    const bio = member.bio?.trim();
+    if (bio) memberProfileContent.append(element("p", "member-bio", bio));
+    open.focus({ preventScroll: true });
+    memberProfile.showModal();
+  });
+  card.append(renderMemberPhoto(member), info, open);
   return card;
 }
 
 const groups = document.getElementById("member-groups");
 for (const group of content.memberGroups) {
-  const section = element("section", "member-group");
-  section.append(element("h3", "", group.title));
   const members = group.members.filter((member) => member.name?.trim());
-  if (members.length) {
-    const list = element("ul", "member-grid");
-    list.append(...members.map(renderMember));
-    section.append(list);
-  } else {
-    section.append(emptyState("Profiles coming soon", "Names, roles, and photos will appear here as profiles are added."));
-  }
+  if (!members.length) continue;
+
+  const section = element("section", "member-group");
+  const list = element("ul", "member-grid");
+  list.setAttribute("role", "list");
+  list.append(...members.map(renderMember));
+  section.append(element("h3", "", group.title), list);
   groups.append(section);
 }
 
