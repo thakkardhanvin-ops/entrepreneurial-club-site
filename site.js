@@ -75,16 +75,47 @@ function renderProject(project) {
   copy.append(element("h3", "project-title", project.title));
   if (project.summary) copy.append(element("p", "project-summary", project.summary));
   if (project.details) copy.append(element("p", "", project.details));
+
+  const beats = (project.beats ?? []).filter((beat) => beat.title?.trim() && beat.detail?.trim());
+  if (beats.length) {
+    const list = element("ol", "project-beats");
+    list.setAttribute("role", "list");
+    list.setAttribute("aria-label", "Pitch highlights");
+    for (const beat of beats) {
+      const step = element("li", "project-beat");
+      step.append(element("h4", "", beat.title), element("p", "", beat.detail));
+      list.append(step);
+    }
+    body.classList.add("project-body--feature");
+    copy.append(list);
+  }
+
   const source = webUrl(project.url);
-  if (source) copy.append(link(project.linkLabel || "Read more about " + project.title, source, "text-link project-link"));
+  const sourceLink = source
+    ? link(project.linkLabel || "Read more about " + project.title, source, "text-link project-link")
+    : null;
+  const presentation = webUrl(project.presentation)
+    || (/^assets\/[\w-]+\.pdf$/i.test(project.presentation) ? project.presentation : "");
+  const linksInCredits = Boolean(beats.length || presentation);
+  if (sourceLink && !linksInCredits) copy.append(sourceLink);
   body.append(copy);
 
   const team = (project.team ?? []).filter((name) => name.trim());
-  if (team.length) {
+  if (team.length || presentation || (sourceLink && linksInCredits)) {
     const credits = element("div", "project-credits");
-    const names = element("ul", "project-team");
-    names.append(...team.map((name) => element("li", "", name)));
-    credits.append(element("h4", "", project.teamName || "Project team"), names);
+    if (team.length) {
+      const names = element("ul", "project-team");
+      names.append(...team.map((name) => element("li", "", name)));
+      credits.append(element("h4", "", project.teamName || "Project team"), names);
+    }
+    if (presentation || (sourceLink && linksInCredits)) {
+      const actions = element("div", "project-actions");
+      if (presentation) {
+        actions.append(link("View full presentation (PDF)", presentation, "button primary"));
+      }
+      if (sourceLink) actions.append(sourceLink);
+      credits.append(actions);
+    }
     body.append(credits);
   }
   card.append(body);

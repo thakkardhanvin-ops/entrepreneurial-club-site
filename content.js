@@ -19,8 +19,12 @@ window.clubContent = {
     {
       title: "NINJAGO: Unlock the Legend",
       context: "Hult Future Leaders Challenge · 2026",
-      summary: "Team North Star proposed a LEGO NINJAGO Legends and Coca-Cola collaboration. Seven hand-drawn character cans would give fans a lower-cost way to collect something from the series.",
-      details: "A QR experience would let fans take a personality quiz, customise a ninja, and unlock a digital trading card. The team proposed a 12-week retail pilot to test sales, margins, and fan engagement before expanding.",
+      summary: "Team North Star pitched a LEGO NINJAGO Legends and Coca-Cola collaboration to give fans a lower-cost way to collect something from the series.",
+      beats: [
+        { title: "Collectible cans", detail: "Seven hand-drawn character designs, including six lime cans and a Master Wu Diet Coke can." },
+        { title: "QR experience", detail: "Scan a code to take a personality quiz, customise a ninja, and unlock a digital trading card." },
+        { title: "Retail pilot", detail: "A proposed 12-week trial would test sales, margins, and fan engagement before expanding." },
+      ],
       teamName: "Team North Star",
       team: ["Dhanvin", "Janvi", "Hansika", "Jenny", "Lavanya", "Bhavishna"],
       image: {
@@ -32,6 +36,7 @@ window.clubContent = {
       },
       url: "https://www.linkedin.com/posts/dhanvin-thakkar-a12326450_hultglobalfutureleaderschallenge-teamnorthstar-activity-7532382784661762048-yXnw/",
       linkLabel: "Read the team’s LinkedIn post",
+      presentation: "assets/northstar-hult-presentation.pdf",
     },
   ],
 
