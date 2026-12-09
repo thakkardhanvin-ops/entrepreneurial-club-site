@@ -68,7 +68,7 @@ window.clubContent = {
     {
       title: "Founding members",
       members: [
-        { name: "Bhavishna", role: "Chief Executive", bio: "", photo: "" },
+        { name: "Bhavishna", role: "Chief Executive & Co-Strategy", bio: "", photo: "" },
         { name: "Dhanvin", role: "Chief of Strategy & Co-Executive", bio: "", photo: "" },
         { name: "Lavanya", role: "Chief of Collaboration", bio: "", photo: "" },
         { name: "Hansika", role: "Chief of Operations", bio: "", photo: "" },
