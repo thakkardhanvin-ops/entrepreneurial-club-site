@@ -92,6 +92,6 @@ window.clubContent = {
 
   contact: {
     message: "Ask about joining the club, share a project idea, or get in touch about collaborating.",
-    email: "",
+    email: "yesbhisclub@gmail.com",
   },
 };
