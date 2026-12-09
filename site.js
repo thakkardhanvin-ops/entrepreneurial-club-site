@@ -32,10 +32,18 @@ function link(label, href, className) {
   return anchor;
 }
 
-document.title = content.clubName + " | Ideas, Projects & Members";
+const fullClubName = content.clubInitials
+  ? `${content.clubName} (${content.clubInitials})`
+  : content.clubName;
+document.title = fullClubName + " | Ideas, Projects & Members";
 document.querySelectorAll("[data-club-name]").forEach((node) => {
   node.textContent = content.clubName;
 });
+if (content.clubInitials) {
+  document.querySelectorAll("[data-club-initials]").forEach((node) => {
+    node.textContent = content.clubInitials;
+  });
+}
 document.getElementById("hero-title").replaceChildren(
   document.createTextNode(content.headline + " "),
   element("em", "", content.headlineAccent),
