@@ -38,6 +38,28 @@ window.clubContent = {
       linkLabel: "Read the team’s LinkedIn post",
       presentation: "assets/northstar-hult-presentation.pdf",
     },
+    {
+      id: "arpan-field-visit",
+      title: "Field visit to Arpan Charitable Trust",
+      context: "Grade 11 Commerce Activity",
+      summary: "Students from Billabong High International School, Vadodara, visited the trust as part of their entrepreneurship field project. They learned how Arpan supports neurodivergent learners through individualised education, therapy, and vocational training.",
+      details: "The group toured sensory rooms, therapy facilities, and classrooms where learners build practical skills such as jewellery making, paper bag production, and cafeteria work. The visit also showed the students how fundraising and corporate partnerships help sustain Arpan’s programmes.",
+      image: {
+        src: "assets/arpan-group.webp",
+        width: 800,
+        height: 600,
+        alt: "Grade 11 students gathered on the entrance steps at Arpan Charitable Trust",
+        caption: "The Grade 11 Commerce group at Arpan Charitable Trust, Vadodara.",
+      },
+      gallery: [
+        { src: "assets/arpan-studio.webp", width: 800, height: 600, alt: "Four students standing outside Arpan’s Kala Studio" },
+        { src: "assets/arpan-handmade-goods.webp", width: 800, height: 489, alt: "A display cabinet with handmade jewellery, bags, and other goods" },
+        { src: "assets/arpan-crafts.webp", width: 800, height: 600, alt: "Colourful handmade crafts arranged on shelves" },
+        { src: "assets/arpan-visit.webp", width: 800, height: 600, alt: "Visitors and hosts posing together with a potted plant" },
+      ],
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7536106814463950849/",
+      linkLabel: "Read Dhanvin’s LinkedIn post",
+    },
   ],
 
   memberGroups: [

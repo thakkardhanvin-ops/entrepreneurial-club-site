@@ -49,25 +49,31 @@ document.getElementById("hero-title").replaceChildren(
 );
 document.getElementById("hero-intro").textContent = content.introduction;
 
+function renderProjectImage(media, title) {
+  const src = imageSource(media?.src);
+  if (!src) return null;
+
+  const figure = element("figure", "project-media");
+  const image = element("img");
+  image.alt = media.alt || title;
+  image.loading = "lazy";
+  image.decoding = "async";
+  if (media.width > 0 && media.height > 0) {
+    image.width = media.width;
+    image.height = media.height;
+  }
+  image.addEventListener("error", () => figure.remove(), { once: true });
+  image.src = src;
+  figure.append(image);
+  if (media.caption) figure.append(element("figcaption", "", media.caption));
+  return figure;
+}
+
 function renderProject(project) {
   const card = element("article", "project-card");
-  const src = imageSource(project.image?.src);
-  if (src) {
-    const figure = element("figure", "project-media");
-    const image = element("img");
-    image.alt = project.image.alt || project.title;
-    image.loading = "lazy";
-    image.decoding = "async";
-    if (project.image.width > 0 && project.image.height > 0) {
-      image.width = project.image.width;
-      image.height = project.image.height;
-    }
-    image.addEventListener("error", () => figure.remove(), { once: true });
-    image.src = src;
-    figure.append(image);
-    if (project.image.caption) figure.append(element("figcaption", "", project.image.caption));
-    card.append(figure);
-  }
+  if (/^[a-z][a-z0-9-]*$/.test(project.id ?? "")) card.id = project.id;
+  const cover = renderProjectImage(project.image, project.title);
+  if (cover) card.append(cover);
 
   const body = element("div", "project-body");
   const copy = element("div", "project-copy");
@@ -88,6 +94,14 @@ function renderProject(project) {
     }
     body.classList.add("project-body--feature");
     copy.append(list);
+  }
+
+  const photos = (project.gallery ?? []).map((media) => renderProjectImage(media, project.title)).filter(Boolean);
+  if (photos.length) {
+    const gallery = element("div", "project-gallery");
+    gallery.append(...photos);
+    copy.append(gallery);
+    card.classList.add("project-card--gallery");
   }
 
   const source = webUrl(project.url);
