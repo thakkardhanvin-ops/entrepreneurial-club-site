@@ -41,7 +41,18 @@ window.clubContent = {
   ],
 
   memberGroups: [
-    { title: "Founding members", members: [] },
+    {
+      title: "Founding members",
+      members: [
+        { name: "Bhavishna", role: "Chief Executive" },
+        { name: "Dhanvin", role: "Chief of Strategy" },
+        { name: "Lavanya", role: "Chief of Collaboration" },
+        { name: "Hansika", role: "Chief of Operations" },
+        { name: "Khushi", role: "Chief Venture Partner" },
+        { name: "Janvi", role: "Chief of Marketing" },
+        { name: "Mayur", role: "Chief of Technology" },
+      ],
+    },
     { title: "Club members", members: [] },
     { title: "Mentors & advisors", members: [] },
   ],
