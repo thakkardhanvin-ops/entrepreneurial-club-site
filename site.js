@@ -309,7 +309,7 @@ const contact = document.getElementById("contact-actions");
 const email = content.contact.email.trim();
 if (interestFormUrl) {
   const heroJoin = document.getElementById("hero-join");
-  heroJoin?.replaceWith(registrationLink("Join YES", interestFormUrl, "text-link"));
+  if (heroJoin) heroJoin.textContent = "Join YES";
   document.getElementById("registration-eligibility")?.removeAttribute("hidden");
   contact.append(registrationLink("Join YES", interestFormUrl, "button primary"));
 }
