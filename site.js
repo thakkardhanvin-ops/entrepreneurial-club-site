@@ -99,41 +99,60 @@ function renderProjectCover(project) {
   slideshow.setAttribute("role", "group");
   slideshow.setAttribute("aria-label", `${project.title} cover photos`);
 
-  const controls = element("div", "project-slideshow-controls");
-  const previous = element("button", "", "Previous");
-  previous.type = "button";
-  previous.setAttribute("aria-label", "Previous photo");
-  const next = element("button", "", "Next");
-  next.type = "button";
-  next.setAttribute("aria-label", "Next photo");
-  const status = element("span", "", "");
-  status.setAttribute("role", "status");
-  controls.append(previous, status, next);
-
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let activeIndex = 0;
+  let inView = false;
+  let rotationTimer;
   function showPhoto(index) {
-    activeIndex = (index + slides.length) % slides.length;
-    slides.forEach((slide, position) => { slide.hidden = position !== activeIndex; });
-    status.textContent = `Photo ${activeIndex + 1} of ${slides.length}`;
+    activeIndex = index;
+    slides.forEach((slide, position) => { slide.hidden = !reducedMotion.matches && position !== activeIndex; });
   }
 
-  previous.addEventListener("click", () => showPhoto(activeIndex - 1));
-  next.addEventListener("click", () => showPhoto(activeIndex + 1));
+  function syncRotation() {
+    window.clearInterval(rotationTimer);
+    if (!inView || document.hidden || reducedMotion.matches || slides.length < 2) return;
+    rotationTimer = window.setInterval(() => {
+      const nextIndex = (activeIndex + 1) % slides.length;
+      if (slides[nextIndex].querySelector("img").naturalWidth) showPhoto(nextIndex);
+    }, 10000);
+  }
+
+  const events = new AbortController();
+  document.addEventListener("visibilitychange", syncRotation, { signal: events.signal });
+  reducedMotion.addEventListener("change", () => {
+    showPhoto(activeIndex);
+    syncRotation();
+  }, { signal: events.signal });
+
+  const visibleFraction = .2;
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= visibleFraction;
+    if (inView) {
+      for (const slide of slides) slide.querySelector("img").loading = "eager";
+    }
+    syncRotation();
+  }, { threshold: visibleFraction });
+
   for (const slide of slides) {
     slide.querySelector("img").addEventListener("error", () => {
       const failedIndex = slides.indexOf(slide);
       slides.splice(failedIndex, 1);
+      if (slides.length < 2) {
+        observer.disconnect();
+        events.abort();
+        window.clearInterval(rotationTimer);
+      }
       if (!slides.length) {
         slideshow.remove();
         return;
       }
-      controls.hidden = slides.length === 1;
       const remainingIndex = failedIndex < activeIndex ? activeIndex - 1 : activeIndex;
       showPhoto(Math.min(remainingIndex, slides.length - 1));
     }, { once: true });
   }
   showPhoto(0);
-  slideshow.append(...slides, controls);
+  slideshow.append(...slides);
+  observer.observe(slideshow);
   return slideshow;
 }
 
