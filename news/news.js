@@ -21,9 +21,10 @@ function card(item) {
   const source = element("p");
   source.append(element("strong", item.source), date);
 
-  const link = element("a", "Read original");
+  const linkLabel = item.format === "video" ? "Watch original" : "Read original";
+  const link = element("a", linkLabel);
   link.href = item.url;
-  link.setAttribute("aria-label", `Read original: ${item.title}`);
+  link.setAttribute("aria-label", `${linkLabel}: ${item.title}`);
 
   const article = element("article", "", "brief-card");
   article.append(source, element("h3", item.title), link);
@@ -49,6 +50,9 @@ try {
   checked.dateTime = brief.checkedAt;
   check.replaceChildren("Feeds last checked ", checked);
   const unavailable = brief.feeds.filter((feed) => !feed.available).map((feed) => feed.shortName);
+  if (brief.feeds.some((feed) => feed.usingVideoFeed)) {
+    check.append(". The PIB press-release feed is unavailable. PIB India’s official video feed was checked instead.");
+  }
   if (unavailable.length) check.append(`. Could not refresh ${unavailable.join(", ")}. Showing available updates.`);
   for (const region of ["india", "global"]) {
     renderSection(region, brief.sections[region], "No updates are available from these feeds yet.");

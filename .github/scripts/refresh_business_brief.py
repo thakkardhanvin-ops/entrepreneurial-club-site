@@ -2,14 +2,13 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
 import json
 from pathlib import Path
 import re
-from urllib.error import URLError
 from urllib.parse import urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
@@ -19,6 +18,8 @@ IST = timezone(timedelta(hours=5, minutes=30))
 USER_AGENT = "YES Business Brief/1.0 (RSS; contact: yesbhisclub@gmail.com)"
 MAX_BYTES = 2 * 1024 * 1024
 REGIONS = ("india", "global")
+RSS_TYPES = "application/rss+xml, application/atom+xml, application/xml, text/xml"
+PIB_CHANNEL = "UCGn6a5SI8SNlj7WylmPD6GQ"
 PIB_BUSINESS = re.compile(
     r"\b(?:agri(?:culture|cultural)|bank(?:ing|s)?|budget|business(?:es)?|"
     r"capital expenditure|commerce|companies|credit|customs|economic|economy|"
@@ -39,13 +40,14 @@ class Feed:
     url: str
     domain: str
     default_zone: timezone = UTC
+    video_channel: str | None = None
 
 
 FEEDS = (
     Feed("rbi", "Reserve Bank of India", "RBI", "india",
          "https://www.rbi.org.in/pressreleases_rss.xml", "rbi.org.in", IST),
     Feed("pib", "Press Information Bureau", "PIB", "india",
-         "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", "pib.gov.in", IST),
+         "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=3", "pib.gov.in", IST),
     Feed("ecb", "European Central Bank", "ECB", "global",
          "https://www.ecb.europa.eu/rss/statpress.html", "ecb.europa.eu"),
     Feed("bls", "U.S. Bureau of Labor Statistics", "BLS", "global",
@@ -95,6 +97,10 @@ def read_feed(data, feed):
     root = ElementTree.fromstring(data)
     for element in root.iter():
         element.tag = element.tag.rsplit("}", 1)[-1]
+    if feed.video_channel:
+        channel = root.findtext("channelId", "")
+        if channel.removeprefix("UC") != feed.video_channel.removeprefix("UC"):
+            raise ValueError("unexpected video feed channel")
     if root.tag == "rss":
         entries = root.findall("./channel/item")
     elif root.tag == "feed":
@@ -111,6 +117,8 @@ def read_feed(data, feed):
             continue
         if feed.key == "pib":
             category = " ".join(node.text or "" for node in entry.findall("category"))
+            if feed.video_channel and "cabinet briefing" in title.casefold():
+                category = entry.findtext("group/description", "")[:500]
             if not PIB_BUSINESS.search(f"{title} {category}"):
                 continue
         link = next((
@@ -124,7 +132,10 @@ def read_feed(data, feed):
             feed.default_zone,
         )
         if date and url:
-            items.append({"title": title, "url": url, "date": date[0], "publishedAt": date[1]})
+            item = {"title": title, "url": url, "date": date[0], "publishedAt": date[1]}
+            if feed.video_channel:
+                item["format"] = "video"
+            items.append(item)
     return deduplicate(items)
 
 
@@ -166,20 +177,34 @@ def read_previous(path, previous_url):
 
 def refresh_feed(feed, previous, checked_at):
     items = previous.get("items", [])
-    last_success = previous.get("lastSuccess")
-    try:
-        data = download(feed.url, "application/rss+xml, application/atom+xml, application/xml, text/xml")
-        fetched = read_feed(data, feed)
-    except (URLError, OSError, ValueError, ElementTree.ParseError) as error:
-        print(f"{feed.short_name}: {error}; retaining {len(items)} saved updates")
-        available = False
-    else:
-        print(f"{feed.short_name}: {len(fetched)} usable updates from the feed")
-        items = deduplicate(fetched + items)[:10]
-        last_success = checked_at
-        available = True
-    status = {"shortName": feed.short_name, "available": available}
-    return status, {"lastSuccess": last_success, "items": items}
+    candidates = [feed]
+    if feed.key == "pib":
+        candidates.append(replace(
+            feed,
+            url=f"https://www.youtube.com/feeds/videos.xml?channel_id={PIB_CHANNEL}",
+            domain="youtube.com",
+            video_channel=PIB_CHANNEL,
+        ))
+
+    for candidate in candidates:
+        source = "official PIB India video feed" if candidate.video_channel else feed.short_name
+        try:
+            fetched = read_feed(download(candidate.url, RSS_TYPES), candidate)
+        except (OSError, ValueError, ElementTree.ParseError) as error:
+            print(f"{source}: {error}")
+            continue
+        print(f"{source}: {len(fetched)} usable updates from the feed")
+        status = {"shortName": feed.short_name, "available": True}
+        if candidate.video_channel:
+            status["usingVideoFeed"] = True
+        elif feed.key == "pib" and fetched:
+            items = [item for item in items if item.get("format") != "video"]
+        snapshot = {"lastSuccess": checked_at, "items": deduplicate(fetched + items)[:10]}
+        return status, snapshot
+
+    print(f"{feed.short_name}: retaining {len(items)} saved updates")
+    status = {"shortName": feed.short_name, "available": False}
+    return status, {"lastSuccess": previous.get("lastSuccess"), "items": items}
 
 
 def build_section(region, snapshots):
