@@ -291,7 +291,7 @@ for (const resource of content.resources) {
     interestFormUrl = url;
   }
   label.append(
-    url ? link(resource.title, url, "resource-title") : element("span", "resource-title", resource.title),
+    url ? (resource.purpose === "join" ? registrationLink(resource.title, url, "resource-title") : link(resource.title, url, "resource-title")) : element("span", "resource-title", resource.title),
     element("span", "muted", resource.type),
   );
   row.append(label);
@@ -308,7 +308,10 @@ document.getElementById("contact-message").textContent = content.contact.message
 const contact = document.getElementById("contact-actions");
 const email = content.contact.email.trim();
 if (interestFormUrl) {
-  contact.append(link("Open the interest form", interestFormUrl, "button primary"));
+  const heroJoin = document.getElementById("hero-join");
+  heroJoin?.replaceWith(registrationLink("Join YES", interestFormUrl, "text-link"));
+  document.getElementById("registration-eligibility")?.removeAttribute("hidden");
+  contact.append(registrationLink("Join YES", interestFormUrl, "button primary"));
 }
 if (/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) {
   const mailto = "mailto:" + email;
@@ -319,4 +322,12 @@ if (/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) {
 }
 if (!contact.children.length) {
   contact.append(element("p", "status", "Club email and interest form coming soon"));
+}
+
+function registrationLink(label, href, className) {
+  const anchor = link(label, href, className);
+  anchor.target = "_blank";
+  anchor.rel = "noopener";
+  anchor.setAttribute("aria-label", label + " (opens in a new tab)");
+  return anchor;
 }

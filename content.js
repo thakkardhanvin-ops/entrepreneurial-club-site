@@ -127,7 +127,7 @@ window.clubContent = {
 
   resources: [
     { title: "YES Club Guide", type: "Google Docs", url: "https://docs.google.com/document/d/1cBcMGidLGyx4pl63eBKZCWgIujxGrrITnXfs02X5Y5M/edit?tab=t.0" },
-    { title: "Interest form", type: "Google Forms", purpose: "join", url: "" },
+    { title: "YES Member Registration", type: "Google Forms", purpose: "join", url: "https://docs.google.com/forms/d/e/1FAIpQLSca60q4vLIAiV54Oept7ZGSehA7Eof2l6kJyL0H86W6uyAkaw/viewform" },
   ],
 
   contact: {
