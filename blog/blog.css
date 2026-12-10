@@ -1,0 +1,123 @@
+.blog-page {
+  min-height: 50vh;
+  padding-block: clamp(2.75rem, 7vw, 6rem);
+}
+
+.blog-masthead {
+  padding-bottom: 2.2rem;
+  border-bottom: 1px solid #cbd8c4;
+}
+
+.blog-masthead h1,
+.blog-article h1 {
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: .98;
+  margin: 0 0 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.blog-masthead h1 em {
+  color: #476f51;
+}
+
+.blog-masthead p,
+.blog-deck {
+  font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+  max-width: 44rem;
+  margin: 0;
+}
+
+.blog-status {
+  padding-block: 1.8rem;
+}
+
+.blog-list {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.2rem;
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  background: #fffef8;
+  border: 1px solid #cbd8c4;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.blog-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.blog-card-copy {
+  padding: 1.25rem;
+}
+
+.blog-card-copy h2 {
+  margin: 0.55rem 0;
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  line-height: 1.1;
+}
+
+.blog-card-copy a,
+.blog-back,
+.blog-pagination a {
+  color: #285e40;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.blog-byline,
+.blog-article figcaption {
+  color: #425949;
+  font-size: .93rem;
+}
+
+.blog-article {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.blog-article h1 {
+  margin-top: 1rem;
+  font-size: clamp(2.35rem, 6vw, 4.7rem);
+}
+
+.blog-article figure {
+  margin: 2rem 0;
+}
+
+.blog-article figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .75rem;
+}
+
+.blog-article figcaption {
+  margin-top: .5rem;
+}
+
+.blog-body {
+  margin-top: 2rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.blog-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  margin-top: 1.4rem;
+}

@@ -10,6 +10,7 @@
   <link rel="canonical" href="https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/blog/">
   <link rel="icon" href="../assets/club-icon.png" type="image/png">
   <link rel="stylesheet" href="../styles.css?v=20261209-header-school">
+  <link rel="stylesheet" href="blog.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,17 +33,15 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero-band" aria-labelledby="blog-title">
-      <div class="hero frame">
-        <div class="hero-copy">
-          <h1 id="blog-title">Blog <em>coming soon</em></h1>
-          <p class="hero-intro">Read student perspectives on business, entrepreneurship and what we’re learning through YES.</p>
-        </div>
-        <div class="hero-visual" aria-hidden="true">
-          <img src="../assets/paper-plane.webp" width="1200" height="800" alt="" fetchpriority="high">
-        </div>
-      </div>
-    </section>
+    <div class="frame blog-page" id="blog-page">
+      <header class="blog-masthead">
+        <h1>YES <em>Blog</em></h1>
+        <p>Read student perspectives on business, entrepreneurship and what we’re learning through YES.</p>
+      </header>
+      <p class="blog-status" id="blog-status" role="status">Loading articles…</p>
+      <div id="blog-articles"></div>
+      <noscript><p>Enable JavaScript to read the latest articles.</p></noscript>
+    </div>
   </main>
 
   <footer class="site-footer" id="footer">
@@ -68,6 +67,7 @@
       </div>
     </div>
   </footer>
+  <script type="module" src="blog.js"></script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
     data-cf-beacon='{"token":"8d6027132e9e419c97130216054c6ab9"}'></script>
