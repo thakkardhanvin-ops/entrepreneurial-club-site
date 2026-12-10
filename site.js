@@ -105,7 +105,11 @@ function renderProjectCover(project) {
   let rotationTimer;
   function showPhoto(index) {
     activeIndex = index;
-    slides.forEach((slide, position) => { slide.hidden = !reducedMotion.matches && position !== activeIndex; });
+    slides.forEach((slide, position) => {
+      const current = position === activeIndex;
+      slide.classList.toggle("is-current", current);
+      slide.setAttribute("aria-hidden", String(!reducedMotion.matches && !current));
+    });
   }
 
   function syncRotation() {
@@ -114,7 +118,7 @@ function renderProjectCover(project) {
     rotationTimer = window.setInterval(() => {
       const nextIndex = (activeIndex + 1) % slides.length;
       if (slides[nextIndex].querySelector("img").naturalWidth) showPhoto(nextIndex);
-    }, 10000);
+    }, 5000);
   }
 
   const events = new AbortController();
