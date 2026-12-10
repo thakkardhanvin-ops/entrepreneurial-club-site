@@ -89,10 +89,58 @@ function renderProjectImage(media, title) {
   return figure;
 }
 
+function renderProjectCover(project) {
+  const slides = [project.image, ...(project.coverPhotos ?? [])]
+    .map((media) => renderProjectImage(media, project.title))
+    .filter(Boolean);
+  if (slides.length < 2) return slides[0];
+
+  const slideshow = element("div", "project-slideshow");
+  slideshow.setAttribute("role", "group");
+  slideshow.setAttribute("aria-label", `${project.title} cover photos`);
+
+  const controls = element("div", "project-slideshow-controls");
+  const previous = element("button", "", "Previous");
+  previous.type = "button";
+  previous.setAttribute("aria-label", "Previous photo");
+  const next = element("button", "", "Next");
+  next.type = "button";
+  next.setAttribute("aria-label", "Next photo");
+  const status = element("span", "", "");
+  status.setAttribute("role", "status");
+  controls.append(previous, status, next);
+
+  let activeIndex = 0;
+  function showPhoto(index) {
+    activeIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, position) => { slide.hidden = position !== activeIndex; });
+    status.textContent = `Photo ${activeIndex + 1} of ${slides.length}`;
+  }
+
+  previous.addEventListener("click", () => showPhoto(activeIndex - 1));
+  next.addEventListener("click", () => showPhoto(activeIndex + 1));
+  for (const slide of slides) {
+    slide.querySelector("img").addEventListener("error", () => {
+      const failedIndex = slides.indexOf(slide);
+      slides.splice(failedIndex, 1);
+      if (!slides.length) {
+        slideshow.remove();
+        return;
+      }
+      controls.hidden = slides.length === 1;
+      const remainingIndex = failedIndex < activeIndex ? activeIndex - 1 : activeIndex;
+      showPhoto(Math.min(remainingIndex, slides.length - 1));
+    }, { once: true });
+  }
+  showPhoto(0);
+  slideshow.append(...slides, controls);
+  return slideshow;
+}
+
 function renderProject(project) {
   const card = element("article", "project-card");
   if (/^[a-z][a-z0-9-]*$/.test(project.id ?? "")) card.id = project.id;
-  const cover = renderProjectImage(project.image, project.title);
+  const cover = renderProjectCover(project);
   if (cover) card.append(cover);
 
   const body = element("div", "project-body");

@@ -82,6 +82,15 @@ window.clubContent = {
         alt: "Grade 11 students gathered on the entrance steps at Arpan Charitable Trust",
         caption: "The Grade 11 Commerce group at Arpan Charitable Trust, Vadodara.",
       },
+      coverPhotos: [
+        {
+          src: "assets/arpan-group-outside.webp",
+          width: 1280,
+          height: 904,
+          alt: "Grade 11 students standing outside Arpan Charitable Trust in front of its colourful mural",
+          caption: "The Grade 11 Commerce group outside Arpan Charitable Trust.",
+        },
+      ],
       gallery: [
         { src: "assets/arpan-studio.webp", width: 800, height: 600, alt: "Four students standing outside Arpan’s Kala Studio" },
         { src: "assets/arpan-handmade-goods.webp", width: 800, height: 489, alt: "A display cabinet with handmade jewellery, bags, and other goods" },
