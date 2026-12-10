@@ -1,0 +1,305 @@
+{
+  "checkedAt": "2026-12-10T10:53:50+00:00",
+  "feeds": [
+    {
+      "shortName": "RBI",
+      "available": true
+    },
+    {
+      "shortName": "PIB",
+      "available": false
+    },
+    {
+      "shortName": "ECB",
+      "available": true
+    },
+    {
+      "shortName": "BLS",
+      "available": true
+    }
+  ],
+  "snapshots": {
+    "rbi": {
+      "lastSuccess": "2026-12-10T10:53:50+00:00",
+      "items": [
+        {
+          "title": "Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T10:10:00+00:00"
+        },
+        {
+          "title": "Alteration in the name of “JSC VTB Bank” to “VTB Bank (Public Joint-Stock Company)” in the Second Schedule to the Reserve Bank of India Act, 1934",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64169",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T09:40:00+00:00"
+        },
+        {
+          "title": "Foreign Exchange Turnover Data: November 23, 2026 – November 27, 2026",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64168",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T06:25:00+00:00"
+        },
+        {
+          "title": "Foreign Exchange Turnover Data: November 16, 2026 – November 20, 2026",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64167",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T06:20:00+00:00"
+        },
+        {
+          "title": "Foreign Exchange Turnover Data: November 09, 2026 – November 13, 2026",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64166",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T06:15:00+00:00"
+        },
+        {
+          "title": "Foreign Exchange Turnover Data: November 02, 2026 – November 06, 2026",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64165",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T06:10:00+00:00"
+        },
+        {
+          "title": "Underwriting Auction for sale of Government Security for ₹34,000 crore on December 11, 2026",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64164",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T06:05:00+00:00"
+        },
+        {
+          "title": "Money Market Operations as on December 09, 2026",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64163",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T03:30:00+00:00"
+        },
+        {
+          "title": "Second Meeting of Payments Regulatory Board",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64162",
+          "date": "2026-12-09",
+          "publishedAt": "2026-12-09T13:00:00+00:00"
+        },
+        {
+          "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series VII due on December 10, 2026",
+          "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64161",
+          "date": "2026-12-09",
+          "publishedAt": "2026-12-09T12:05:00+00:00"
+        }
+      ]
+    },
+    "pib": {
+      "lastSuccess": null,
+      "items": [
+        {
+          "title": "GeM Facilitates Indian Oil Corporation Limited Forward Auction for Development of Non-Fuel Retail Facilities Along Delhi–Amritsar–Katra Expressway",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347367&lang=1&reg=3",
+          "date": "2026-12-09",
+          "publishedAt": "2026-12-09T07:59:00+00:00"
+        }
+      ]
+    },
+    "ecb": {
+      "lastSuccess": "2026-12-10T10:53:50+00:00",
+      "items": [
+        {
+          "title": "Euro area bank interest rate statistics: October 2026",
+          "url": "https://www.ecb.europa.eu/press/stats/mfi/html/ecb.mir2612~27f1addf40.en.html",
+          "date": "2026-12-02",
+          "publishedAt": "2026-12-02T09:00:00+00:00"
+        },
+        {
+          "title": "Meeting of 28-29 October 2026",
+          "url": "https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html",
+          "date": "2026-11-26",
+          "publishedAt": "2026-11-26T12:30:00+00:00"
+        },
+        {
+          "title": "Monetary developments in the euro area: October 2026",
+          "url": "https://www.ecb.europa.eu/press/stats/md/html/ecb.md2610~4bad1d63b5.en.html",
+          "date": "2026-11-26",
+          "publishedAt": "2026-11-26T09:00:00+00:00"
+        },
+        {
+          "title": "Climate change indicators: November 2026",
+          "url": "https://www.ecb.europa.eu/press/stats/cci/html/ecb.cci261126~bd9267f05a.en.html",
+          "date": "2026-11-26",
+          "publishedAt": "2026-11-26T09:00:00+00:00"
+        },
+        {
+          "title": "Euro area monthly balance of payments: September 2026",
+          "url": "https://www.ecb.europa.eu/press/stats/bop/2026/html/ecb.bp261119~9319ec6fea.en.html",
+          "date": "2026-11-19",
+          "publishedAt": "2026-11-19T09:00:00+00:00"
+        },
+        {
+          "title": "Euro area bank interest rate statistics: September 2026",
+          "url": "https://www.ecb.europa.eu/press/stats/mfi/html/ecb.mir2611~2502265512.en.html",
+          "date": "2026-11-02",
+          "publishedAt": "2026-11-02T09:00:00+00:00"
+        },
+        {
+          "title": "Euro area economic and financial developments by institutional sector: second quarter of 2026",
+          "url": "https://www.ecb.europa.eu/press/stats/ffi/html/ecb.eaefd_full2026q2~b2bd701420.en.html",
+          "date": "2026-10-28",
+          "publishedAt": "2026-10-28T10:00:00+00:00"
+        },
+        {
+          "title": "Monetary developments in the euro area: September 2026",
+          "url": "https://www.ecb.europa.eu/press/stats/md/html/ecb.md2609~dd1bf1b2e4.en.html",
+          "date": "2026-10-27",
+          "publishedAt": "2026-10-27T09:00:00+00:00"
+        },
+        {
+          "title": "Euro area monthly balance of payments: August 2026",
+          "url": "https://www.ecb.europa.eu/press/stats/bop/2026/html/ecb.bp261020~679813bbc5.en.html",
+          "date": "2026-10-20",
+          "publishedAt": "2026-10-20T08:00:00+00:00"
+        },
+        {
+          "title": "Meeting of 9-10 September 2026",
+          "url": "https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261008~a10153d090.en.html",
+          "date": "2026-10-08",
+          "publishedAt": "2026-10-08T11:30:00+00:00"
+        }
+      ]
+    },
+    "bls": {
+      "lastSuccess": "2026-12-10T10:53:50+00:00",
+      "items": [
+        {
+          "title": "Nov. payroll employment (-6,000) essentially unchanged; jobless rate (4.0%) changes little",
+          "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+          "date": "2026-12-04",
+          "publishedAt": "2026-12-04T12:57:35+00:00"
+        },
+        {
+          "title": "Payroll employment rises by 165,000 in October; unemployment rate changes little at 4.1%",
+          "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm",
+          "date": "2026-11-06",
+          "publishedAt": "2026-11-06T12:50:31+00:00"
+        },
+        {
+          "title": "Both payroll employment (+29,000) and unemployment rate (4.2%) change little in September",
+          "url": "https://www.bls.gov/news.release/archives/empsit_10022026.htm",
+          "date": "2026-10-02",
+          "publishedAt": "2026-10-02T11:51:08+00:00"
+        },
+        {
+          "title": "Payroll employment increases by 162,000 in August; unemployment rate unchanged at 4.1%",
+          "url": "https://www.bls.gov/news.release/archives/empsit_09042026.htm",
+          "date": "2026-09-04",
+          "publishedAt": "2026-09-04T11:51:08+00:00"
+        },
+        {
+          "title": "Both payroll employment (-23,000) and unemployment rate (4.1%) change little in July",
+          "url": "https://www.bls.gov/news.release/archives/empsit_08072026.htm",
+          "date": "2026-08-07",
+          "publishedAt": "2026-08-07T11:50:34+00:00"
+        },
+        {
+          "title": "Both payroll employment (+57,000) and unemployment rate (4.2%) change little in June",
+          "url": "https://www.bls.gov/news.release/archives/empsit_07022026.htm",
+          "date": "2026-07-02",
+          "publishedAt": "2026-07-02T11:50:52+00:00"
+        },
+        {
+          "title": "Payroll employment increases by 172,000 in May; unemployment rate unchanged at 4.3%",
+          "url": "https://www.bls.gov/news.release/archives/empsit_06052026.htm",
+          "date": "2026-06-05",
+          "publishedAt": "2026-06-05T12:30:00+00:00"
+        },
+        {
+          "title": "Payroll employment edges up by 115,000 in April; unemployment rate unchanged at 4.3%",
+          "url": "https://www.bls.gov/news.release/archives/empsit_05082026.htm",
+          "date": "2026-05-08",
+          "publishedAt": "2026-05-08T12:30:00+00:00"
+        },
+        {
+          "title": "Payroll employment increases by 178,000 in March; unemployment rate changes little at 4.3%",
+          "url": "https://www.bls.gov/news.release/archives/empsit_04032026.htm",
+          "date": "2026-04-03",
+          "publishedAt": "2026-04-03T12:30:00+00:00"
+        },
+        {
+          "title": "Payroll employment edges down 92,000 in February; unemployment rate changes little at 4.4%",
+          "url": "https://www.bls.gov/news.release/archives/empsit_03062026.htm",
+          "date": "2026-03-06",
+          "publishedAt": "2026-03-06T13:30:00+00:00"
+        }
+      ]
+    }
+  },
+  "sections": {
+    "india": [
+      {
+        "source": "Reserve Bank of India",
+        "title": "Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
+        "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170",
+        "date": "2026-12-10",
+        "publishedAt": "2026-12-10T10:10:00+00:00"
+      },
+      {
+        "source": "Reserve Bank of India",
+        "title": "Alteration in the name of “JSC VTB Bank” to “VTB Bank (Public Joint-Stock Company)” in the Second Schedule to the Reserve Bank of India Act, 1934",
+        "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64169",
+        "date": "2026-12-10",
+        "publishedAt": "2026-12-10T09:40:00+00:00"
+      },
+      {
+        "source": "Reserve Bank of India",
+        "title": "Foreign Exchange Turnover Data: November 23, 2026 – November 27, 2026",
+        "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64168",
+        "date": "2026-12-10",
+        "publishedAt": "2026-12-10T06:25:00+00:00"
+      },
+      {
+        "source": "Reserve Bank of India",
+        "title": "Foreign Exchange Turnover Data: November 16, 2026 – November 20, 2026",
+        "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64167",
+        "date": "2026-12-10",
+        "publishedAt": "2026-12-10T06:20:00+00:00"
+      },
+      {
+        "source": "Press Information Bureau",
+        "title": "GeM Facilitates Indian Oil Corporation Limited Forward Auction for Development of Non-Fuel Retail Facilities Along Delhi–Amritsar–Katra Expressway",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347367&lang=1&reg=3",
+        "date": "2026-12-09",
+        "publishedAt": "2026-12-09T07:59:00+00:00"
+      }
+    ],
+    "global": [
+      {
+        "source": "U.S. Bureau of Labor Statistics",
+        "title": "Nov. payroll employment (-6,000) essentially unchanged; jobless rate (4.0%) changes little",
+        "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+        "date": "2026-12-04",
+        "publishedAt": "2026-12-04T12:57:35+00:00"
+      },
+      {
+        "source": "European Central Bank",
+        "title": "Euro area bank interest rate statistics: October 2026",
+        "url": "https://www.ecb.europa.eu/press/stats/mfi/html/ecb.mir2612~27f1addf40.en.html",
+        "date": "2026-12-02",
+        "publishedAt": "2026-12-02T09:00:00+00:00"
+      },
+      {
+        "source": "European Central Bank",
+        "title": "Meeting of 28-29 October 2026",
+        "url": "https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html",
+        "date": "2026-11-26",
+        "publishedAt": "2026-11-26T12:30:00+00:00"
+      },
+      {
+        "source": "European Central Bank",
+        "title": "Monetary developments in the euro area: October 2026",
+        "url": "https://www.ecb.europa.eu/press/stats/md/html/ecb.md2610~4bad1d63b5.en.html",
+        "date": "2026-11-26",
+        "publishedAt": "2026-11-26T09:00:00+00:00"
+      },
+      {
+        "source": "European Central Bank",
+        "title": "Climate change indicators: November 2026",
+        "url": "https://www.ecb.europa.eu/press/stats/cci/html/ecb.cci261126~bd9267f05a.en.html",
+        "date": "2026-11-26",
+        "publishedAt": "2026-11-26T09:00:00+00:00"
+      }
+    ]
+  }
+}
