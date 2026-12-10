@@ -1,0 +1,48 @@
+name: Publish YES website
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 07:15 India Standard Time
+    - cron: '45 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Refresh and assemble the site
+        run: |
+          python3 .github/scripts/refresh_business_brief.py news/feed.json             --previous-url https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/news/feed.json
+          mkdir "$RUNNER_TEMP/yes-site"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/yes-site"
+          rm -r "$RUNNER_TEMP/yes-site/.github"
+          cp news/feed.json "$RUNNER_TEMP/yes-site/news/feed.json"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/yes-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v4
