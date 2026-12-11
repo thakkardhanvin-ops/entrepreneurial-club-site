@@ -27,6 +27,19 @@
   margin: 0;
 }
 
+.blog-post-button { margin-top: 1.25rem; }
+
+@media (min-width: 48rem) {
+  .blog-masthead:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .blog-post-button { margin-top: 0; }
+}
+
 .blog-status {
   padding-block: 1.8rem;
 }
