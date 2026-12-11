@@ -272,8 +272,8 @@ const memberProfileContent = document.getElementById("member-profile-content");
 
 function memberDetails(member) {
   return [
-    member.department?.trim() && element("p", "member-department", member.department),
     member.role?.trim() && element("p", "muted", member.role),
+    member.department?.trim() && element("p", "member-department", member.department),
   ].filter(Boolean);
 }
 
@@ -312,7 +312,16 @@ function renderMember(member) {
 const groups = document.getElementById("member-groups");
 const membersByName = new Map();
 for (const group of content.memberGroups) {
-  const members = group.members.filter((member) => member.name?.trim());
+  const members = group.members.filter((member) => member.name?.trim()).map((member) => {
+    const titles = group.roleTitlesByDepartment;
+    if (!titles) return member;
+    const department = member.department?.trim();
+    return {
+      ...member,
+      role: Object.hasOwn(titles, department) ? titles[department] : "Core Team Member",
+      department: department || "Category pending",
+    };
+  });
   if (!members.length) continue;
   for (const member of members) membersByName.set(member.name, member);
 
