@@ -11,6 +11,7 @@ window.clubContent = {
 
   story: {
     founded: "",
+    founders: ["Bhavishna", "Dhanvin", "Lavanya", "Hansika", "Khushi", "Janvi", "Mayur"],
     paragraphs: [
       "The idea for the Young Entrepreneurs Society (YES) started at Billabong High International School, Vadodara. During our off-time, we talked about what an entrepreneurship club run by students could look like. As commerce students, we were used to studying the decisions businesses make. We wanted the chance to make some of those decisions ourselves, whether that meant planning a campaign on a limited budget or pitching an idea and answering questions on the spot.",
       "We continued those conversations in online meetings, where we worked out which activities we could run, how we’d share responsibilities and how other students could get involved. That’s how an idea we talked about between classes became a plan for a club.",
@@ -104,7 +105,7 @@ window.clubContent = {
 
   memberGroups: [
     {
-      title: "Founding members",
+      title: "Core Team",
       members: [
         { name: "Bhavishna", role: "Chief Executive & Co-Strategy", bio: "", photo: "" },
         { name: "Dhanvin", role: "Chief of Strategy & Co-Executive", bio: "", photo: "" },
@@ -115,10 +116,12 @@ window.clubContent = {
         { name: "Mayur", role: "Chief of Technology", bio: "", photo: "" },
       ],
     },
-    { title: "Club members", members: [] },
     {
       title: "Mentors & advisors",
-      members: [{ name: "Priyanka Ma’am", role: "Mentor", bio: "", photo: "" }],
+      members: [
+        { name: "Priyanka Ma’am", role: "Mentor", bio: "", photo: "" },
+        { name: "Priya Ma’am", role: "Mentor", bio: "", photo: "" },
+      ],
     },
   ],
 

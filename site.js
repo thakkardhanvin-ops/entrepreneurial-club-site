@@ -270,14 +270,8 @@ function renderMemberPhoto(member) {
 const memberProfile = document.getElementById("member-profile");
 const memberProfileContent = document.getElementById("member-profile-content");
 
-function renderMember(member) {
-  const card = element("li", "member-card");
-  const info = element("div", "member-info");
-  info.append(
-    element("h4", "", member.name),
-    element("p", "muted", member.role || "Role coming soon"),
-  );
-  const open = element("button", "member-open", "View profile");
+function memberProfileButton(member, className, label) {
+  const open = element("button", className, label);
   open.type = "button";
   open.setAttribute("aria-label", "View profile for " + member.name);
   open.setAttribute("aria-haspopup", "dialog");
@@ -296,14 +290,26 @@ function renderMember(member) {
     open.focus({ preventScroll: true });
     memberProfile.showModal();
   });
-  card.append(renderMemberPhoto(member), info, open);
+  return open;
+}
+
+function renderMember(member) {
+  const card = element("li", "member-card");
+  const info = element("div", "member-info");
+  info.append(
+    element("h4", "", member.name),
+    element("p", "muted", member.role || "Role coming soon"),
+  );
+  card.append(renderMemberPhoto(member), info, memberProfileButton(member, "member-open", "View profile"));
   return card;
 }
 
 const groups = document.getElementById("member-groups");
+const membersByName = new Map();
 for (const group of content.memberGroups) {
   const members = group.members.filter((member) => member.name?.trim());
   if (!members.length) continue;
+  for (const member of members) membersByName.set(member.name, member);
 
   const section = element("section", "member-group");
   const list = element("ul", "member-grid");
@@ -311,6 +317,18 @@ for (const group of content.memberGroups) {
   list.append(...members.map(renderMember));
   section.append(element("h3", "", group.title), list);
   groups.append(section);
+}
+
+const founders = content.story.founders ?? [];
+if (founders.length) {
+  const credit = element("p", "", "YES was founded by ");
+  const names = new Intl.ListFormat("en-IN").formatToParts(founders);
+  for (const part of names) {
+    const member = part.type === "element" ? membersByName.get(part.value) : null;
+    credit.append(member ? memberProfileButton(member, "story-profile-link", part.value) : part.value);
+  }
+  credit.append(".");
+  story.append(credit);
 }
 
 const achievements = document.getElementById("achievement-list");
