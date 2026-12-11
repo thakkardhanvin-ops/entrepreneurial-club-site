@@ -270,6 +270,13 @@ function renderMemberPhoto(member) {
 const memberProfile = document.getElementById("member-profile");
 const memberProfileContent = document.getElementById("member-profile-content");
 
+function memberDetails(member) {
+  return [
+    member.department?.trim() && element("p", "member-department", member.department),
+    member.role?.trim() && element("p", "muted", member.role),
+  ].filter(Boolean);
+}
+
 function memberProfileButton(member, className, label) {
   const open = element("button", className, label);
   open.type = "button";
@@ -281,8 +288,7 @@ function memberProfileButton(member, className, label) {
     const identity = element("div");
     const name = element("h2", "", member.name);
     name.id = "member-profile-name";
-    identity.append(name);
-    if (member.role?.trim()) identity.append(element("p", "muted", member.role));
+    identity.append(name, ...memberDetails(member));
     heading.append(renderMemberPhoto(member), identity);
     memberProfileContent.replaceChildren(heading);
     const bio = member.bio?.trim();
@@ -296,10 +302,9 @@ function memberProfileButton(member, className, label) {
 function renderMember(member) {
   const card = element("li", "member-card");
   const info = element("div", "member-info");
-  info.append(
-    element("h4", "", member.name),
-    element("p", "muted", member.role || "Role coming soon"),
-  );
+  const details = memberDetails(member);
+  info.append(element("h4", "", member.name), ...details);
+  if (!details.length) info.append(element("p", "muted", "Role coming soon"));
   card.append(renderMemberPhoto(member), info, memberProfileButton(member, "member-open", "View profile"));
   return card;
 }
