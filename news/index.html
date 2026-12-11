@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Recent business and economic updates from official sources in India and around the world, gathered by YES Club, BBHIS Vadodara.">
+  <meta name="description" content="Markets, policy and business news from India and around the world, gathered by YES Club, BBHIS Vadodara.">
   <meta name="theme-color" content="#f7f8f2">
   <meta name="referrer" content="no-referrer">
   <title>YES Business Brief | YES Club, BBHIS Vadodara</title>
   <link rel="canonical" href="https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/news/">
   <link rel="icon" href="../assets/club-icon.png" type="image/png">
   <link rel="stylesheet" href="../styles.css?v=20261209-header-school">
-  <link rel="stylesheet" href="news.css">
+  <link rel="stylesheet" href="news.css?v=20261211-brief">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,32 +36,47 @@
 
   <main class="frame brief" id="main" tabindex="-1">
     <header class="brief-masthead">
-      <h1>YES Business <em>Brief</em></h1>
-      <p>Recent business and economic updates from official sources in India and around the world.</p>
-      <p class="brief-check" id="brief-check" role="status">Checking for the latest brief…</p>
+      <div>
+        <h1>YES Business <em>Brief</em></h1>
+        <p class="brief-deck">Markets, policy and business news from India and around the world.</p>
+      </div>
+      <div class="brief-edition">
+        <p class="brief-check" id="brief-check" role="status">Loading the latest brief…</p>
+        <a href="#brief-sources" id="brief-sources-link">View sources <span aria-hidden="true">↓</span></a>
+      </div>
     </header>
-    <div class="brief-sections">
-      <section aria-labelledby="india-heading">
-        <h2 id="india-heading">India</h2>
-        <p class="brief-empty" id="india-status" hidden></p>
-        <ol class="brief-list" id="india-list"></ol>
-      </section>
-      <section aria-labelledby="global-heading">
-        <h2 id="global-heading">Global</h2>
-        <p class="brief-empty" id="global-status" hidden></p>
-        <ol class="brief-list" id="global-list"></ol>
+    <div class="brief-filters" id="brief-filters" role="group" aria-label="Filter news stories" hidden>
+      <button type="button" data-filter="all" aria-pressed="true" aria-controls="brief-results">All</button>
+      <button type="button" data-filter="top" aria-pressed="false" aria-controls="brief-results">Top Stories</button>
+      <button type="button" data-filter="markets" aria-pressed="false" aria-controls="brief-results">Markets</button>
+      <button type="button" data-filter="india" aria-pressed="false" aria-controls="brief-results">India</button>
+      <button type="button" data-filter="official" aria-pressed="false" aria-controls="brief-results">Official Feeds</button>
+    </div>
+    <div id="brief-results">
+      <div class="brief-feature" id="brief-feature" hidden></div>
+      <section class="brief-stories" aria-labelledby="brief-heading">
+        <div class="brief-section-head">
+          <h2 id="brief-heading">Latest stories</h2>
+          <p class="brief-count" id="brief-count" role="status"></p>
+        </div>
+        <p class="brief-empty" id="brief-empty" hidden></p>
+        <ul class="brief-list" id="brief-list" role="list"></ul>
+        <button type="button" class="brief-more" id="brief-more" hidden>Show more stories</button>
       </section>
     </div>
-    <noscript><p>Enable JavaScript to read the brief, or use the official source links below.</p></noscript>
-    <nav class="brief-sources" aria-labelledby="brief-sources-heading">
-      <h2 id="brief-sources-heading">Official feeds</h2>
-      <ul>
+    <noscript>
+      <p class="brief-empty">Enable JavaScript to read the brief. You can also open the original feeds below.</p>
+    </noscript>
+    <details class="brief-sources" id="brief-sources">
+      <summary>Sources and feed status</summary>
+      <div class="brief-source-grid" id="brief-source-grid" hidden></div>
+      <ul class="brief-source-fallback" id="brief-source-fallback">
         <li><a href="https://www.rbi.org.in/Scripts/rss.aspx">Reserve Bank of India</a></li>
         <li><a href="https://www.pib.gov.in/ViewRss.aspx?lang=1&amp;reg=3">Press Information Bureau</a></li>
         <li><a href="https://www.ecb.europa.eu/home/html/rss.en.html">European Central Bank</a></li>
         <li><a href="https://www.bls.gov/feed/">U.S. Bureau of Labor Statistics</a></li>
       </ul>
-    </nav>
+    </details>
   </main>
 
   <footer class="site-footer" id="footer">
@@ -87,6 +102,6 @@
       </div>
     </div>
   </footer>
-  <script type="module" src="news.js?v=20261210-pib"></script>
+  <script type="module" src="news.js?v=20261211-brief"></script>
 </body>
 </html>

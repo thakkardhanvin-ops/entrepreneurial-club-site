@@ -1,0 +1,7 @@
+{
+  "name": "yes-business-brief",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node --test refresh_business_brief.test.mjs" },
+  "dependencies": { "htmlparser2": "12.0.0" }
+}
