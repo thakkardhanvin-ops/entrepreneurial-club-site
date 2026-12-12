@@ -25,7 +25,13 @@ function byline(article) {
   const line = element('p', 'blog-byline');
   const time = element('time', '', humanDate.format(article.published));
   time.dateTime = new Date(article.published).toISOString();
-  line.append(`By ${article.byline} · `, time);
+  const author = window.findYesMember?.(article.author?.id ?? article.byline) ?? article.author;
+  const name = author?.name ?? article.byline;
+  line.append('By ');
+  if (author?.id) line.append(link(name, `../?member=${encodeURIComponent(author.id)}#members`));
+  else line.append(name);
+  if (author?.role) line.append(` · ${author.role}`);
+  line.append(' · ', time);
   return line;
 }
 

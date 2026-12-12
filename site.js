@@ -204,7 +204,8 @@ function renderProject(project) {
   if (sourceLink && !linksInCredits) copy.append(sourceLink);
   body.append(copy);
 
-  const team = (project.team ?? []).filter((name) => name.trim());
+  const team = (project.team ?? []).filter((name) => name.trim())
+    .map((name) => window.findYesMember(name)?.name ?? name);
   if (team.length || presentation || (sourceLink && linksInCredits)) {
     const credits = element("div", "project-credits");
     if (team.length) {
@@ -309,36 +310,81 @@ function renderMember(member) {
   return card;
 }
 
-const groups = document.getElementById("member-groups");
-const membersByName = new Map();
-for (const group of content.memberGroups) {
-  const members = group.members.filter((member) => member.name?.trim()).map((member) => {
-    const titles = group.roleTitlesByDepartment;
-    if (!titles) return member;
-    const department = member.department?.trim();
-    return {
-      ...member,
-      role: Object.hasOwn(titles, department) ? titles[department] : "Core Team Member",
-      department: department || "Category pending",
-    };
-  });
-  if (!members.length) continue;
-  for (const member of members) membersByName.set(member.name, member);
+function rosterFilters(section, members, cards) {
+  const controls = element("div", "member-filters");
+  const searchLabel = element("label");
+  const searchText = element("span", "", "Search Core Team");
+  searchText.id = "member-search-label";
+  const search = element("input");
+  search.type = "search";
+  search.setAttribute("aria-labelledby", searchText.id);
+  searchLabel.append(searchText, search);
 
+  const departmentLabel = element("label");
+  const departmentText = element("span", "", "Department");
+  departmentText.id = "member-department-label";
+  const department = element("select");
+  department.setAttribute("aria-labelledby", departmentText.id);
+  const all = element("option", "", "All departments");
+  all.value = "";
+  department.append(all);
+  for (const name of new Set(members.map((member) => member.department).filter(Boolean))) {
+    department.append(element("option", "", name));
+  }
+  departmentLabel.append(departmentText, department);
+  controls.append(searchLabel, departmentLabel);
+
+  const count = element("p", "muted member-count");
+  count.setAttribute("role", "status");
+  const searchableText = members.map((member) =>
+    [member.name, member.role, member.department].filter(Boolean).join(" ").toLowerCase()
+  );
+
+  function filter() {
+    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    let shown = 0;
+    members.forEach((member, index) => {
+      const matches = (!department.value || member.department === department.value)
+        && terms.every((term) => searchableText[index].includes(term));
+      cards[index].hidden = !matches;
+      if (matches) shown++;
+    });
+    count.textContent = shown ? `${shown} of ${members.length} members` : "No Core Team members match.";
+  }
+  search.addEventListener("input", filter);
+  department.addEventListener("change", filter);
+  filter();
+  section.append(controls, count);
+}
+
+const groups = document.getElementById("member-groups");
+const profileButtons = new Map();
+for (const group of content.memberGroups) {
+  const members = group.members.filter((member) => member.name?.trim());
+  if (!members.length) continue;
   const section = element("section", "member-group");
   const list = element("ul", "member-grid");
+  const cards = members.map(renderMember);
+  members.forEach((member, index) => {
+    if (member.id) profileButtons.set(member.id, cards[index].querySelector(".member-open"));
+  });
   list.setAttribute("role", "list");
-  list.append(...members.map(renderMember));
-  section.append(element("h3", "", group.title), list);
+  list.append(...cards);
+  section.append(element("h3", "", group.title));
+  if (group.title === "Core Team") rosterFilters(section, members, cards);
+  section.append(list);
   groups.append(section);
 }
 
-const founders = content.story.founders ?? [];
+const linkedMember = window.findYesMember(new URLSearchParams(location.search).get("member"));
+profileButtons.get(linkedMember?.id)?.click();
+
+const founders = (content.story.founders ?? []).map((id) => window.findYesMember(id)?.name ?? id);
 if (founders.length) {
   const credit = element("p", "", "YES was founded by ");
   const names = new Intl.ListFormat("en-IN").formatToParts(founders);
   for (const part of names) {
-    const member = part.type === "element" ? membersByName.get(part.value) : null;
+    const member = part.type === "element" ? window.findYesMember(part.value) : null;
     credit.append(member ? memberProfileButton(member, "story-profile-link", part.value) : part.value);
   }
   credit.append(".");

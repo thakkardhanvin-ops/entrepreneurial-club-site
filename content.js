@@ -11,7 +11,7 @@ window.clubContent = {
 
   story: {
     founded: "",
-    founders: ["Bhavishna", "Dhanvin", "Hansika", "Janvi"],
+    founders: ["bhavishna", "dhanvin", "hansika", "janvi"],
     paragraphs: [
       "The idea for the Young Entrepreneurs Society (YES) started at Billabong High International School, Vadodara. During our off-time, we talked about what an entrepreneurship club run by students could look like. As commerce students, we were used to studying the decisions businesses make. We wanted the chance to make some of those decisions ourselves, whether that meant planning a campaign on a limited budget or pitching an idea and answering questions on the spot.",
       "We continued those conversations in online meetings, where we worked out which activities we could run, how we’d share responsibilities and how other students could get involved. That’s how an idea we talked about between classes became a plan for a club.",
@@ -30,7 +30,7 @@ window.clubContent = {
         { title: "Retail pilot", detail: "A proposed 12-week trial would test sales, margins, and fan engagement before expanding." },
       ],
       teamName: "Team North Star",
-      team: ["Dhanvin", "Janvi", "Hansika", "Jenny", "Lavanya", "Bhavishna"],
+      team: ["dhanvin", "janvi", "hansika", "jenny", "lavanya", "bhavishna"],
       image: {
         src: "assets/northstar-cans.webp",
         width: 1298,
@@ -54,7 +54,7 @@ window.clubContent = {
         { title: "Entrepreneurial strategy", detail: "Bhavishna and Janvi led the business strategy and competitive pitch. They defined the project’s value, explained where it could be used in practice and showed what it could mean for relief teams and the people they serve." },
       ],
       teamName: "Team Maverick",
-      team: ["Bhavishna Vuyyuru", "Janvi Drolia", "Dhairya Desai", "Avirbhav Dubey"],
+      team: ["bhavishna", "janvi", "Dhairya Desai", "avirbhav"],
       image: {
         src: "assets/sanjay-cover.webp",
         width: 1280,
@@ -103,47 +103,7 @@ window.clubContent = {
     },
   ],
 
-  memberGroups: [
-    {
-      title: "Core Team",
-      roleTitlesByDepartment: {
-        Executives: "Chief of Execution",
-        Operations: "Chief of Operation",
-        Strategy: "Chief of Strategy",
-        Marketing: "Chief of Marketing",
-        Technology: "Chief of Digital Operations",
-        "Collaboration & Organisation": "Chief of Collaboration & Organisation",
-        "Venture & Outreach": "Chief of Venture & Outreach",
-        "Innovation & Ideation": "Chief of Innovation & Ideation",
-      },
-      members: [
-        { name: "Aadya", department: "Executives" },
-        { name: "Bhavishna", department: "Executives", bio: "", photo: "" },
-        { name: "Hansika", department: "Operations", bio: "", photo: "" },
-        { name: "Ayushi", department: "Operations" },
-        { name: "Akshara", department: "Operations" },
-        { name: "Dhanvin", department: "Strategy", bio: "", photo: "" },
-        { name: "Ananya", department: "Strategy" },
-        { name: "Shriyansh", department: "Strategy" },
-        { name: "Janvi", department: "Marketing", bio: "", photo: "" },
-        { name: "Zainab", department: "Marketing" },
-        { name: "Jenny", department: "Marketing" },
-        { name: "Mayur", department: "Technology", bio: "", photo: "" },
-        { name: "Lavanya", department: "Collaboration & Organisation", bio: "", photo: "" },
-        { name: "Khushi", department: "Venture & Outreach", bio: "", photo: "" },
-        { name: "Avirbhav", department: "Innovation & Ideation" },
-        { name: "Ryan", department: "Innovation & Ideation" },
-        { name: "Pranati" },
-      ],
-    },
-    {
-      title: "Mentors & advisors",
-      members: [
-        { name: "Priyanka Ma’am", role: "Mentor", bio: "", photo: "" },
-        { name: "Priya Ma’am", role: "Mentor", bio: "", photo: "" },
-      ],
-    },
-  ],
+  memberGroups: window.yesMemberGroups,
 
   achievements: [
     {
