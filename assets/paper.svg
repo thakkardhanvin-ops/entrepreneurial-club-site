@@ -1,0 +1,7 @@
+<svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" fill="#021a46"><defs><path id="spark" d="M0 -18 Q2 -2 18 0 Q2 2 0 18 Q-2 2 -18 0 Q-2 -2 0 -18Z"/><path id="trail" d="M-4 119 Q44 139 55 112 C73 75 19 84 36 109 Q60 141 85 85" fill="none" stroke="#021a46" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 7"/></defs><circle cx="151" cy="90" r="79" fill="#feba19"/>
+<use href="#trail"/><g transform="rotate(10 164 97)"><path d="M102 32h150v103q0 18-20 18H97Z" fill="#d6b58b"/>
+<path d="M83 24h149v111q0 19 14 17H97q-14 0-14-14Z" fill="#fffefa" stroke="#021a46" stroke-width="4" stroke-linejoin="round"/>
+<path d="M96 41h123v13H96ZM96 67h61v55H96Z"/>
+<path d="m101 108 15-11 11 5 23-22" stroke="#feba19" fill="none" stroke-width="4"/>
+<path d="M168 69h48m-48 13h48m-48 13h48m-48 13h48m-48 13h37m-109 13h120" stroke="#d6b58b" stroke-width="5"/></g>
+<use href="#spark" x="62" y="29"/><use href="#spark" x="269" y="100" fill="#feba19"/></svg>

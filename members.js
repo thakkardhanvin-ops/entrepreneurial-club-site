@@ -27,6 +27,7 @@ window.yesMemberGroups = [
     members: [
       { name: "Priyanka Ma’am", role: "Mentor", bio: "", photo: "" },
       { name: "Priya Ma’am", role: "Mentor", bio: "", photo: "" },
+      { name: "Krishna Ma’am", role: "Mentor", bio: "", photo: "" },
     ],
   },
 ];

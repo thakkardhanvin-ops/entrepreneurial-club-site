@@ -1,0 +1,11 @@
+<svg viewBox="0 0 340 240" xmlns="http://www.w3.org/2000/svg" fill="#021a46"><defs><path id="spark" d="M0 -18 Q2 -2 18 0 Q2 2 0 18 Q-2 2 -18 0 Q-2 -2 0 -18Z"/><path id="trail" d="M-4 119 Q44 139 55 112 C73 75 19 84 36 109 Q60 141 85 85" fill="none" stroke="#021a46" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 7"/></defs><ellipse cx="172" cy="214" rx="119" ry="11" fill="#001234"/>
+<g transform="rotate(-7 170 145)"><g fill="none" stroke="#feba19" stroke-width="13">
+<path d="M124 54 Q49 25 77 87 Q92 121 147 118 M215 54 Q290 25 262 87 Q245 121 194 118"/></g>
+<path d="M109 27h122q0 100-51 116v23l34 16h-88l34-16v-23Q109 127 109 27Z" fill="#ffbf22"/>
+<path d="M170 143Q210 116 210 27H231Q231 125 180 143Z" fill="#df8b12"/>
+<rect x="102" y="22" width="136" height="13" rx="6.5" fill="#ffe1a4"/>
+<path d="M123 46q4 41 19 57" fill="none" stroke="#ffebbd" stroke-width="7" stroke-linecap="round"/>
+<use href="#spark" transform="translate(171 84)scale(1.42)"/>
+<rect x="116" y="180" width="108" height="31" rx="4" fill="#d6b58b"/><path d="M116 207h108v7H116Z" fill="#a58663"/><rect x="143" y="186" width="54" height="15" rx="2" fill="#ffefc6"/>
+</g><g fill="#fff0d3"><use href="#spark" x="36" y="75"/><use href="#spark" x="279" y="145"/><use href="#spark" transform="translate(301 49)scale(.65)"/></g>
+<path d="M27 133l17-5m7 30 10-11m215-53 23 7M76 9l12 14" fill="none" stroke="#feba19" stroke-width="5" stroke-linecap="round"/></svg>

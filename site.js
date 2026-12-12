@@ -50,11 +50,11 @@ document.title = content.schoolName
 document.querySelectorAll("[data-club-name]").forEach((node) => {
   node.textContent = content.clubName;
 });
-document.getElementById("hero-title").replaceChildren(
-  document.createTextNode(content.headline + " "),
-  element("em", "", content.headlineAccent),
-);
+const headline = document.getElementById("headline");
+const title = [content.headline, content.headlineAccent].filter(Boolean).join(" ");
+if (headline.textContent.trim().replace(/\s+/g," ") !== title) headline.textContent = title;
 document.getElementById("hero-intro").textContent = content.introduction;
+document.querySelectorAll(".join-info,#registration-eligibility").forEach(node => node.textContent = content.eligibility);
 
 const upcoming = content.upcoming;
 if (upcoming?.title?.trim()) {
@@ -67,7 +67,59 @@ if (upcoming?.title?.trim()) {
   details.append(eventUrl
     ? link(upcoming.linkLabel?.trim() || "Event details", eventUrl, "text-link")
     : link("Ask about this event", "#contact", "text-link"));
+  // The optional calendar export requires a confirmed start and end with a time zone.
+  const stamp = value => new Date(value).toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
+  const calendarTime = value => typeof value === "string" && /T.*(Z|[+-]\d\d:\d\d)$/.test(value) && Number.isFinite(Date.parse(value));
+  if (calendarTime(upcoming.start) && calendarTime(upcoming.end) && Date.parse(upcoming.end)>Date.parse(upcoming.start)) {
+    const label = upcoming.title.replaceAll("\\","\\\\").replaceAll(",","\\,").replaceAll(";","\\;").replace(/[\r\n]+/g," ");
+    const calendar = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//YES//Club activities//EN","BEGIN:VEVENT",
+      "UID:yes-"+Date.parse(upcoming.start)+"@thakkardhanvin-ops.github.io","DTSTAMP:"+stamp(Date.now()),
+      "DTSTART:"+stamp(upcoming.start),"DTEND:"+stamp(upcoming.end),"SUMMARY:"+label,
+      ...(eventUrl ? ["URL:"+eventUrl] : []),"END:VEVENT","END:VCALENDAR",""].join("\r\n");
+    const download = link("Add to calendar", URL.createObjectURL(new Blob([calendar],{type:"text/calendar;charset=utf-8"})), "text-link calendar");
+    download.download = "YES-activity.ics";
+    details.append(download);
+  }
 }
+
+// Reserve each image's dimensions, but only request the file as its section approaches.
+function loadPhoto(image) {
+  if (!image.dataset.src) return;
+  mediaObserver?.unobserve(image);
+  image.src = image.dataset.src;
+  delete image.dataset.src;
+}
+const mediaObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const entry of entries) if (entry.isIntersecting) loadPhoto(entry.target);
+}, {rootMargin: "260px 0px"}) : null;
+
+const viewer = document.getElementById("gallery");
+let photos = [];
+let current = 0;
+function selectImage(i) {
+  current = (i + photos.length) % photos.length;
+  const photo = photos[current];
+  const original = photo.querySelector("img");
+  const enlarged = viewer.querySelector("img");
+  loadPhoto(original);
+  enlarged.src = original.src;
+  enlarged.alt = original.alt;
+  viewer.querySelector("figcaption").textContent = photo.querySelector("figcaption")?.textContent || original.alt;
+  viewer.querySelector("span").textContent = (current+1) + " / " + photos.length;
+}
+function openGallery(figure) {
+  photos = [...figure.closest(".project-card").querySelectorAll(".project-media")];
+  viewer.querySelector("div").hidden = photos.length < 2;
+  selectImage(photos.indexOf(figure));
+  viewer.showModal();
+}
+for (const step of viewer.querySelectorAll("[data-step]")) {
+  step.addEventListener("click", () => selectImage(current + Number(step.dataset.step)));
+}
+viewer.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") selectImage(current-1);
+  if (event.key === "ArrowRight") selectImage(current+1);
+});
 
 function renderProjectImage(media, title) {
   const src = imageSource(media?.src);
@@ -83,8 +135,16 @@ function renderProjectImage(media, title) {
     image.height = media.height;
   }
   image.addEventListener("error", () => figure.remove(), { once: true });
-  image.src = src;
-  figure.append(image);
+  image.dataset.src = src;
+  if (mediaObserver && media.width && media.height) mediaObserver.observe(image);
+  else loadPhoto(image);
+  const zoom = element("button", "zoom");
+  zoom.type = "button";
+  zoom.setAttribute("aria-label", "Enlarge " + image.alt);
+  zoom.setAttribute("aria-haspopup", "dialog");
+  zoom.append(image);
+  zoom.addEventListener("click", () => openGallery(figure));
+  figure.append(zoom);
   if (media.caption) figure.append(element("figcaption", "", media.caption));
   return figure;
 }
@@ -108,6 +168,7 @@ function renderProjectCover(project) {
     slides.forEach((slide, position) => {
       const current = position === activeIndex;
       slide.classList.toggle("is-current", current);
+      slide.inert = !reducedMotion.matches && !current;
       slide.setAttribute("aria-hidden", String(!reducedMotion.matches && !current));
     });
   }
@@ -116,6 +177,7 @@ function renderProjectCover(project) {
     window.clearInterval(rotationTimer);
     if (!inView || document.hidden || reducedMotion.matches || slides.length < 2) return;
     rotationTimer = window.setInterval(() => {
+      if (slideshow.contains(document.activeElement) || viewer.open) return;
       const nextIndex = (activeIndex + 1) % slides.length;
       if (slides[nextIndex].querySelector("img").naturalWidth) showPhoto(nextIndex);
     }, 5000);
@@ -129,10 +191,15 @@ function renderProjectCover(project) {
   }, { signal: events.signal });
 
   const visibleFraction = .2;
+  if (!mediaObserver) {showPhoto(0); slideshow.append(...slides); return slideshow;}
   const observer = new IntersectionObserver(([entry]) => {
     inView = entry.intersectionRatio >= visibleFraction;
     if (inView) {
-      for (const slide of slides) slide.querySelector("img").loading = "eager";
+      for (const slide of slides) {
+        const img = slide.querySelector("img");
+        img.loading = "eager";
+        loadPhoto(img);
+      }
     }
     syncRotation();
   }, { threshold: visibleFraction });
@@ -160,18 +227,27 @@ function renderProjectCover(project) {
   return slideshow;
 }
 
-function renderProject(project) {
+function renderProject(project,index) {
   const card = element("article", "project-card");
   if (/^[a-z][a-z0-9-]*$/.test(project.id ?? "")) card.id = project.id;
   const cover = renderProjectCover(project);
-  if (cover) card.append(cover);
+  if (cover) {
+    const print = element("div","project-print");
+    print.append(cover);
+    card.append(print);
+  }
+  if (card.id) document.getElementById("project-index").append(link(project.shortTitle || project.title,"#"+card.id));
 
   const body = element("div", "project-body");
   const copy = element("div", "project-copy");
-  if (project.context) copy.append(element("p", "eyebrow", project.context));
+  const kicker = element("p", "project-kicker");
+  kicker.append(element("span","number",String(index+1).padStart(2,"0")), project.context || "");
+  copy.append(kicker);
   copy.append(element("h3", "project-title", project.title));
   if (project.summary) copy.append(element("p", "project-summary", project.summary));
-  if (project.details) copy.append(element("p", "", project.details));
+  const inside = element("details", "project-inside");
+  inside.append(element("summary", "", project.presentation ? "Inside the pitch" : "More from the visit"));
+  if (project.details) inside.append(element("p", "", project.details));
 
   const beats = (project.beats ?? []).filter((beat) => beat.title?.trim() && beat.detail?.trim());
   if (beats.length) {
@@ -184,14 +260,14 @@ function renderProject(project) {
       list.append(step);
     }
     body.classList.add("project-body--feature");
-    copy.append(list);
+    inside.append(list);
   }
 
   const photos = (project.gallery ?? []).map((media) => renderProjectImage(media, project.title)).filter(Boolean);
   if (photos.length) {
     const gallery = element("div", "project-gallery");
     gallery.append(...photos);
-    copy.append(gallery);
+    inside.append(gallery);
     card.classList.add("project-card--gallery");
   }
 
@@ -201,7 +277,6 @@ function renderProject(project) {
     : null;
   const presentation = documentUrl(project.presentation);
   const linksInCredits = Boolean(beats.length || presentation);
-  if (sourceLink && !linksInCredits) copy.append(sourceLink);
   body.append(copy);
 
   const team = (project.team ?? []).filter((name) => name.trim())
@@ -210,23 +285,33 @@ function renderProject(project) {
     const credits = element("div", "project-credits");
     if (team.length) {
       const names = element("ul", "project-team");
-      names.append(...team.map((name) => element("li", "", name)));
+      for (const name of team) {
+        const person = window.findYesMember(name);
+        const item = element("li");
+        item.append(person ? memberProfileButton(person,"story-profile-link",name) : name);
+        names.append(item);
+      }
       credits.append(element("h4", "", project.teamName || "Project team"), names);
     }
+    if (team.length) inside.append(credits);
     if (presentation || (sourceLink && linksInCredits)) {
       const actions = element("div", "project-actions");
       if (presentation) {
         actions.append(link("View full presentation (PDF)", presentation, "button primary"));
       }
       if (sourceLink) actions.append(sourceLink);
-      credits.append(actions);
+      body.append(actions);
     }
-    body.append(credits);
+
   }
+  if (sourceLink && !linksInCredits) body.append(sourceLink);
   card.append(body);
+  if (inside.children.length > 1) card.append(inside);
   return card;
 }
 
+const memberProfile = document.getElementById("member-profile");
+const memberProfileContent = document.getElementById("member-profile-content");
 const projectList = document.getElementById("project-list");
 const projects = (content.projects ?? []).filter((project) => project.title?.trim());
 if (projects.length) {
@@ -241,7 +326,11 @@ if (content.story.founded) {
 }
 const paragraphs = content.story.paragraphs.filter((paragraph) => paragraph.trim());
 if (paragraphs.length) {
-  story.append(...paragraphs.map((paragraph) => element("p", "", paragraph)));
+  for (const paragraph of paragraphs) {
+    const quote = paragraph.match(/(“[^”]+”)$/);
+    story.append(element("p", "", quote ? paragraph.slice(0,quote.index) : paragraph));
+    if (quote) story.append(element("blockquote", "marker",quote[1]));
+  }
 } else {
   story.append(emptyState("Founding story coming soon", "We’ll share how the club started and what brought its founding members together."));
 }
@@ -268,9 +357,6 @@ function renderMemberPhoto(member) {
   return photo;
 }
 
-const memberProfile = document.getElementById("member-profile");
-const memberProfileContent = document.getElementById("member-profile-content");
-
 function memberDetails(member) {
   return [
     member.role?.trim() && element("p", "muted", member.role),
@@ -294,6 +380,24 @@ function memberProfileButton(member, className, label) {
     memberProfileContent.replaceChildren(heading);
     const bio = member.bio?.trim();
     if (bio) memberProfileContent.append(element("p", "member-bio", bio));
+    const work = projects.filter(project => project.id && member.id && project.team?.includes(member.id));
+    if (work.length) {
+      const section = element("section","contributions");
+      section.append(element("h3","","Projects"));
+      for (const project of work) {
+        const a = link(project.title, "#"+project.id);
+        a.addEventListener("click", () => memberProfile.close());
+        section.append(a);
+      }
+      memberProfileContent.append(section);
+    }
+    if (member.id) {
+      const copy = element("button","button","Copy profile link");
+      copy.type = "button";
+      copy.setAttribute("aria-live","polite");
+      copy.addEventListener("click",()=>window.copyYesLink(copy,new URL("?member="+encodeURIComponent(member.id)+"#members",location.href).href));
+      memberProfileContent.append(copy);
+    }
     open.focus({ preventScroll: true });
     memberProfile.showModal();
   });
@@ -317,6 +421,7 @@ function rosterFilters(section, members, cards) {
   searchText.id = "member-search-label";
   const search = element("input");
   search.type = "search";
+  search.placeholder = "Name, role or department";
   search.setAttribute("aria-labelledby", searchText.id);
   searchLabel.append(searchText, search);
 
@@ -333,6 +438,9 @@ function rosterFilters(section, members, cards) {
   }
   departmentLabel.append(departmentText, department);
   controls.append(searchLabel, departmentLabel);
+  const reset = element("button","reset","Clear filters");
+  reset.type = "button";
+  reset.addEventListener("click", () => { search.value = department.value = ""; filter(); search.focus(); });
 
   const count = element("p", "muted member-count");
   count.setAttribute("role", "status");
@@ -349,12 +457,15 @@ function rosterFilters(section, members, cards) {
       cards[index].hidden = !matches;
       if (matches) shown++;
     });
+    reset.hidden = !search.value && !department.value;
     count.textContent = shown ? `${shown} of ${members.length} members` : "No Core Team members match.";
   }
   search.addEventListener("input", filter);
   department.addEventListener("change", filter);
   filter();
-  section.append(controls, count);
+  const meta = element("div","member-meta");
+  meta.append(count,reset);
+  section.append(controls, meta);
 }
 
 const groups = document.getElementById("member-groups");
@@ -377,18 +488,13 @@ for (const group of content.memberGroups) {
 }
 
 const linkedMember = window.findYesMember(new URLSearchParams(location.search).get("member"));
-profileButtons.get(linkedMember?.id)?.click();
-
-const founders = (content.story.founders ?? []).map((id) => window.findYesMember(id)?.name ?? id);
-if (founders.length) {
-  const credit = element("p", "", "YES was founded by ");
-  const names = new Intl.ListFormat("en-IN").formatToParts(founders);
-  for (const part of names) {
-    const member = part.type === "element" ? window.findYesMember(part.value) : null;
-    credit.append(member ? memberProfileButton(member, "story-profile-link", part.value) : part.value);
-  }
-  credit.append(".");
-  story.append(credit);
+if (linkedMember?.id) {
+  profileButtons.get(linkedMember.id)?.click();
+  memberProfile.addEventListener("close", () => {
+    const url = new URL(location.href);
+    url.searchParams.delete("member");
+    history.replaceState(null,"",url);
+  },{once:true});
 }
 
 const achievements = document.getElementById("achievement-list");
@@ -467,7 +573,7 @@ if (/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) {
   const emailLink = link(email, mailto, interestFormUrl ? "text-link" : "button primary");
   emailLink.setAttribute("aria-label", "Email the club at " + email);
   contact.append(emailLink);
-  document.getElementById("footer-email")?.append(link(email, mailto, "footer-email-link"));
+
 }
 if (!contact.children.length) {
   contact.append(element("p", "status", "Club email and interest form coming soon"));
@@ -476,7 +582,14 @@ if (!contact.children.length) {
 function registrationLink(label, href, className) {
   const anchor = link(label, href, className);
   anchor.target = "_blank";
-  anchor.rel = "noopener";
+  anchor.rel = "noopener noreferrer";
   anchor.setAttribute("aria-label", label + " (opens in a new tab)");
   return anchor;
+}
+if (!interestFormUrl) document.querySelectorAll(".join-info,.form-note,#registration-eligibility").forEach(node => node.hidden = true);
+
+// Handle project links created after HTML parsing, including links from member dialogs.
+const target = document.getElementById(location.hash.slice(1));
+if (target?.matches(".project-card") && !memberProfile.open) {
+  requestAnimationFrame(() => target.scrollIntoView({behavior:"instant"}));
 }

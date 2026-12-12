@@ -1,57 +1,74 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!--yes:head-->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Markets, policy and business news from India and around the world, gathered by YES Club, BBHIS Vadodara.">
-  <meta name="theme-color" content="#f7f8f2">
+  <meta name="theme-color" content="#fef9f5">
   <meta name="referrer" content="no-referrer">
-  <title>YES Business Brief | YES Club, BBHIS Vadodara</title>
+  <title>YES Business Brief | BBHIS Vadodara</title>
   <link rel="canonical" href="https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/news/">
-  <link rel="icon" href="../assets/club-icon.png" type="image/png">
-  <link rel="stylesheet" href="../styles.css?v=20261209-header-school">
-  <link rel="stylesheet" href="news.css?v=20261211-brief">
+  <meta property="og:url" content="https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/news/">
+  <meta property="og:title" content="YES Business Brief | BBHIS Vadodara">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Markets, policy and business news from India and around the world, gathered by YES Club, BBHIS Vadodara.">
+  <meta property="og:image" content="https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/assets/yes-orbit.png">
+  <meta property="og:image:alt" content="YES with a navy orbit and gold star">
+  <link rel="icon" href="../assets/spark.svg">
+  <link rel="preload" href="../assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../news/news.css">
+  <script defer src="../navigation.js"></script>
+  <!--/yes:head-->
+  <script type="module" src="news.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <!--yes:header-->
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header" id="top">
-    <div class="frame header-inner">
-      <a class="brand header-brand" href="../">
-        <img src="../assets/yes-logo.webp" width="640" height="640" alt="Young Entrepreneurs Society (YES)">
-        <span class="header-school">BBHIS Vadodara</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="../#projects">Projects</a>
-        <a href="../#story">Story</a>
-        <a href="../#members">Members</a>
-        <a href="../#achievements">Achievements</a>
-        <a href="../#resources">Resources</a>
-        <a href="../blog/">Blog</a>
-        <a href="./" aria-current="page">News</a>
-        <a href="https://yes-club-blog.yesbhisclub.workers.dev/writer/sign-in" target="_blank" rel="noopener" aria-label="Post a blog (opens in a new tab)">Post a blog</a>
+    <div class="frame head">
+      <a class="brand" href="../"><span class="brand-mark"><img src="../assets/yes-orbit.webp" width="672" height="336" alt="Young Entrepreneurs Society (YES)"></span><span>BBHIS Vadodara</span></a>
+      <button type="button" class="menu" aria-expanded="false" aria-label="Open navigation" aria-controls="nav"><span></span><span></span></button>
+      <nav aria-label="Main navigation" id="nav">
+      <a href="../#projects">Projects</a>
+      <a href="../#story">Story</a>
+      <a href="../#members">Members</a>
+      <a href="../#achievements">Achievements</a>
+      <a href="../#resources">Resources</a>
+      <a href="../blog/">Blog</a>
+      <a href="../news/" aria-current="page">News</a>
       </nav>
-      <a class="header-contact" href="../#contact">Contact</a>
+      <a class="header-contact button" href="../#contact">Contact</a>
     </div>
   </header>
-
+  <!--/yes:header-->
   <main class="frame brief" id="main" tabindex="-1">
     <header class="brief-masthead">
       <div>
-        <h1>YES Business <em>Brief</em></h1>
+        <h1>YES Business Brief</h1>
         <p class="brief-deck">Markets, policy and business news from India and around the world.</p>
       </div>
+      <img class="mast-art" src="../assets/paper.svg" width="300" height="180" alt="">
       <div class="brief-edition">
         <p class="brief-check" id="brief-check" role="status">Loading the latest brief…</p>
         <a href="#brief-sources" id="brief-sources-link">View sources <span aria-hidden="true">↓</span></a>
       </div>
     </header>
+    <div class="brief-tools" hidden>
     <div class="brief-filters" id="brief-filters" role="group" aria-label="Filter news stories" hidden>
       <button type="button" data-filter="all" aria-pressed="true" aria-controls="brief-results">All</button>
       <button type="button" data-filter="top" aria-pressed="false" aria-controls="brief-results">Top Stories</button>
       <button type="button" data-filter="markets" aria-pressed="false" aria-controls="brief-results">Markets</button>
       <button type="button" data-filter="india" aria-pressed="false" aria-controls="brief-results">India</button>
       <button type="button" data-filter="official" aria-pressed="false" aria-controls="brief-results">Official Feeds</button>
+      <button type="button" data-filter="global" aria-pressed="false" aria-controls="brief-results">Global</button>
+      <button type="button" data-filter="saved" aria-pressed="false" aria-controls="brief-results">Saved</button>
     </div>
+    <label class="search-news"><span class="sr-only">Search headlines and publishers</span><input type="search" placeholder="Search headlines" id="brief-search"></label>
+    </div>
+    <p id="saved-note" class="brief-empty" hidden>Saved on this device while these stories are in the current edition.</p>
+    <p id="save-status" class="sr-only" role="status"></p>
     <div id="brief-results">
       <div class="brief-feature" id="brief-feature" hidden></div>
       <section class="brief-stories" aria-labelledby="brief-heading">
@@ -69,6 +86,7 @@
     </noscript>
     <details class="brief-sources" id="brief-sources">
       <summary>Sources and feed status</summary>
+      <p class="brief-source-note">Headlines link to the original publishers. Some sites require a subscription or limit access. If a link doesn’t open, try the publisher’s directory below.</p>
       <div class="brief-source-grid" id="brief-source-grid" hidden></div>
       <ul class="brief-source-fallback" id="brief-source-fallback">
         <li><a href="https://www.rbi.org.in/Scripts/rss.aspx">Reserve Bank of India</a></li>
@@ -78,30 +96,26 @@
       </ul>
     </details>
   </main>
-
+  <!--yes:footer-->
   <footer class="site-footer" id="footer">
     <div class="frame footer-main">
-      <div class="footer-about">
-        <a class="brand footer-brand" href="../">
-          <img src="../assets/yes-logo.webp" width="640" height="640" loading="lazy" alt="Young Entrepreneurs Society (YES)">
-        </a>
-        <p>The student-run entrepreneurship club of Billabong High International School, Vadodara.</p>
-      </div>
-      <nav aria-label="Footer navigation">
-        <h2 class="footer-title">Explore YES</h2>
-        <ul class="footer-links">
-          <li><a href="../#projects">Past projects</a></li>
-          <li><a href="../#story">Founding story</a></li>
-          <li><a href="../#members">Members</a></li>
-          <li><a href="../blog/">YES Blog</a></li>
-        </ul>
-      </nav>
-      <div class="footer-contact">
-        <h2 class="footer-title">Get in touch</h2>
+      <div class="footer-about"><a class="brand" href="../"><span class="brand-mark"><img src="../assets/yes-orbit.webp" width="672" height="336" alt="Young Entrepreneurs Society (YES)"></span></a>
+        <p>The student-run entrepreneurship club of Billabong High International School, Vadodara.</p></div>
+      <nav aria-label="Footer navigation"><h2>Explore YES</h2>
+      <div class="footer-links"><a href="../#projects">Projects</a>
+      <a href="../#story">Story</a>
+      <a href="../#members">Members</a>
+      <a href="../#achievements">Achievements</a>
+      <a href="../#resources">Resources</a>
+      <a href="../blog/">Blog</a>
+      <a href="../news/" aria-current="page">News</a>
+        <a href="../#upcoming">What’s next</a></div></nav>
+      <div><h2>Get in touch</h2>
         <a href="mailto:yesbhisclub@gmail.com">yesbhisclub@gmail.com</a>
-      </div>
+        <a href="../#contact">Join YES</a></div>
     </div>
+    <div class="frame footer-bottom"><span>Young Entrepreneurs Society</span><a href="#top">Back to top ↑</a></div>
   </footer>
-  <script type="module" src="news.js?v=20261211-brief"></script>
+  <!--/yes:footer-->
 </body>
 </html>

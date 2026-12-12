@@ -7,11 +7,11 @@ window.clubContent = {
   headlineAccent: "an idea.",
   introduction: "The student-run entrepreneurship club of Billabong High International School, Vadodara. We turn business ideas into projects.",
 
-  upcoming: { title: "", date: "", audience: "", url: "", linkLabel: "" },
+  eligibility: "Open to students in Grades 7–12.",
+  upcoming: { title: "", date: "", audience: "", start: "", end: "", url: "", linkLabel: "" },
 
   story: {
     founded: "",
-    founders: ["bhavishna", "dhanvin", "hansika", "janvi"],
     paragraphs: [
       "The idea for the Young Entrepreneurs Society (YES) started at Billabong High International School, Vadodara. During our off-time, we talked about what an entrepreneurship club run by students could look like. As commerce students, we were used to studying the decisions businesses make. We wanted the chance to make some of those decisions ourselves, whether that meant planning a campaign on a limited budget or pitching an idea and answering questions on the spot.",
       "We continued those conversations in online meetings, where we worked out which activities we could run, how we’d share responsibilities and how other students could get involved. That’s how an idea we talked about between classes became a plan for a club.",
@@ -19,9 +19,18 @@ window.clubContent = {
     ],
   },
 
+  prompts: [
+    "Think of something students buy every week. What would make them try a new brand?",
+    "Which idea from a YES project would you test first with a small budget?",
+    "Choose a headline from the Business Brief. What could it mean for a shop in Vadodara?",
+    "What problem at school would you solve with a team of three?",
+  ],
+
   projects: [
     {
+      id: "north-star", shortTitle: "Hult Global",
       title: "Hult Global Future Leaders Challenge",
+      challenge: "Pitch a collectible can to a shop owner. How would you test whether it brings customers back?",
       context: "NINJAGO: Unlock the Legend · 2026",
       summary: "Team North Star pitched a LEGO NINJAGO Legends and Coca-Cola collaboration to give fans a lower-cost way to collect something from the series.",
       beats: [
@@ -43,8 +52,9 @@ window.clubContent = {
       presentation: "assets/northstar-hult-presentation.pdf",
     },
     {
-      id: "sanjay",
+      id: "sanjay", shortTitle: "IGNICIÓN",
       title: "IGNICIÓN 2026 International Innovation Competition",
+      challenge: "Pitch SANJAY to a relief coordinator. What would you demonstrate first if the internet went down?",
       context: "SANJAY · The Innovation Conclave",
       summary: "Team Maverick developed SANJAY, a decentralised disaster-management prototype to help relief camps coordinate requests and supplies when communications break down.",
       details: "Representing Billabong High International School, Vadodara, the team took first place in Senior Disruptive Innovation and won the ₹10,000 overall Senior Division first cash prize in the online segment. The international competition brought together teams from India, the UAE, the Philippines and Vietnam across two rounds of evaluation.",
@@ -71,8 +81,9 @@ window.clubContent = {
       presentation: "assets/sanjay-presentation.pdf",
     },
     {
-      id: "arpan-field-visit",
+      id: "arpan-field-visit", shortTitle: "Arpan visit",
       title: "Field visit to Arpan Charitable Trust",
+      challenge: "Propose a way for a local business to support vocational training at Arpan. What would you ask the trust first?",
       context: "Grade 11 Commerce Activity",
       summary: "Students from Billabong High International School, Vadodara, visited the trust as part of their entrepreneurship field project. They learned how Arpan supports neurodivergent learners through individualised education, therapy, and vocational training.",
       details: "The group toured sensory rooms, therapy facilities, and classrooms where learners build practical skills such as jewellery making, paper bag production, and cafeteria work. The visit also showed the students how fundraising and corporate partnerships help sustain Arpan’s programmes.",

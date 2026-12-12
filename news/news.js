@@ -6,6 +6,40 @@ const list = byId("brief-list");
 const more = byId("brief-more");
 const directory = byId("brief-sources");
 const batchSize = 9;
+const search = byId("brief-search");
+const savedKey = 'yes.brief.saved.v1';
+const saved = new Set();
+try {
+  const stored = JSON.parse(localStorage.getItem(savedKey) || '[]');
+  if (Array.isArray(stored)) for (const url of stored) if (safeLink(url)) saved.add(url);
+} catch { /* An in-memory list still works when storage is disabled. */ }
+
+function bookmark(story) {
+  const button = element('button', '', 'bookmark');
+  button.type = 'button';
+  function paint() {
+    const marked = saved.has(story.url);
+    button.textContent = marked ? 'Saved' : 'Save';
+    button.setAttribute('aria-pressed', String(marked));
+    button.setAttribute('aria-label', button.textContent + ' · ' + story.title);
+  }
+  paint();
+  button.onclick = () => {
+    const index = [...document.querySelectorAll('.bookmark')].indexOf(button);
+    if (saved.has(story.url)) saved.delete(story.url); else saved.add(story.url);
+    let text = saved.has(story.url) ? 'Story saved.' : 'Removed from saved stories.';
+    try { localStorage.setItem(savedKey, JSON.stringify([...saved])); }
+    catch { text += ' This change only lasts for this visit.'; }
+    byId('save-status').textContent = text;
+    paint();
+    if (selected === 'saved') {
+      showView();
+      const buttons = document.querySelectorAll('.bookmark');
+      (buttons[Math.min(index,buttons.length-1)] ?? filters.querySelector('[data-filter=saved]')).focus();
+    }
+  };
+  return button;
+}
 
 const shortDate = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: "Asia/Kolkata" });
 const exactDate = new Intl.DateTimeFormat("en-IN", {
@@ -20,7 +54,7 @@ const topics = {
 };
 const headings = {
   all: "Latest stories", top: "Top stories", markets: "Markets",
-  india: "India", official: "Official feeds",
+  india: "India", official: "Official feeds", global: "Global", saved: "Saved stories",
 };
 
 function element(tag, text, className) {
@@ -131,6 +165,7 @@ function card(story, featured = false) {
     chip.setAttribute("aria-label", label + " · " + story.title);
     actions.append(chip);
   }
+  actions.append(bookmark(story));
   content.append(actions);
   article.append(content);
   return article;
@@ -205,7 +240,13 @@ function appendBatch(moveFocus = false) {
 }
 
 function showView() {
-  const stories = view[selected];
+  const terms = search.value.toLowerCase().trim().split(/\s+/);
+  const stories = (selected === 'saved' ? view.all.filter(item => saved.has(item.url)) : view[selected])
+    .filter(story => {
+      const text = [story.title, story.feed.name, story.feed.mark, topics[story.topic]].join(' ').toLowerCase();
+      return terms.every(term => text.includes(term));
+    });
+  byId('saved-note').hidden = selected !== 'saved';
   const mostRecent = Date.parse(stories[0]?.publishedAt);
   const canFeature = selected === "all" || selected === "top";
   const featured = canFeature ? (stories.find((story) =>
@@ -218,7 +259,7 @@ function showView() {
   list.replaceChildren();
   byId("brief-heading").textContent = headings[selected];
   byId("brief-count").textContent = stories.length ? stories.length + (stories.length === 1 ? " story" : " stories") : "";
-  byId("brief-empty").textContent = "There are no stories in this view yet.";
+  byId("brief-empty").textContent = search.value.trim() ? "No matches here. Clear your search or choose another section." : selected === "saved" ? "Use Save on any headline to keep it here." : "There are no stories in this view yet.";
   byId("brief-empty").hidden = !!stories.length;
   appendBatch();
 }
@@ -242,6 +283,8 @@ try {
   }
   view = Object.fromEntries(Object.keys(headings).map((key) =>
     [key, (brief.views[key] ?? []).map((url) => items.get(url)).filter(Boolean)]));
+  const local = new Set(view.india.map(story => story.url));
+  view.global = view.all.filter(story => !local.has(story.url) && !['rbi','pib'].includes(story.feed.id) && story.feed.group !== 'India');
   const checkedDate = new Date(brief.checkedAt);
   const checked = element("time", editionDate.format(checkedDate) + " IST");
   checked.dateTime = brief.checkedAt;
@@ -252,18 +295,30 @@ try {
   }
   showSources(brief.feeds);
   filters.hidden = false;
+  document.querySelector('.brief-tools').hidden = false;
+  const initial = new URLSearchParams(location.search).get('section');
+  if (Object.hasOwn(headings,initial)) selected = initial;
+  function selectTab() {
+    for (const option of filters.querySelectorAll('button')) option.setAttribute('aria-pressed',String(option.dataset.filter === selected));
+  }
+  selectTab();
+  search.addEventListener('input',showView);
+  byId('brief-sources-link').addEventListener('click', () => directory.querySelector('summary').focus({preventScroll:true}));
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-filter]");
     if (!button || button.dataset.filter === selected) return;
     selected = button.dataset.filter;
-    for (const option of filters.querySelectorAll("button")) {
-      option.setAttribute("aria-pressed", String(option === button));
-    }
+    selectTab();
+    const url = new URL(location.href);
+    if (selected === 'all') url.searchParams.delete('section'); else url.searchParams.set('section',selected);
+    history.replaceState(null,'',url);
     showView();
   });
   showView();
 } catch {
   check.textContent = "The latest feed could not load.";
+  directory.open = true;
+  byId("brief-empty").after(linked("./", "Try again", "button"));
   byId("brief-empty").textContent = "Open the source links below or try refreshing this page.";
   byId("brief-empty").hidden = false;
 }

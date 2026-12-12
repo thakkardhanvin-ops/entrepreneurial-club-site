@@ -1,21 +1,26 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!--yes:head-->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Young Entrepreneurs Society (YES) is the student-run entrepreneurship club of Billabong High International School, Vadodara. Explore our projects and get involved.">
-  <meta name="theme-color" content="#f7f8f2">
+  <meta name="description" content="The student-run entrepreneurship club of Billabong High International School, Vadodara. We turn business ideas into projects.">
+  <meta name="theme-color" content="#fef9f5">
   <meta name="referrer" content="no-referrer">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="YES Club | Billabong High International School, Vadodara">
-  <meta property="og:description" content="Explore the Young Entrepreneurs Society, the student-run entrepreneurship club of Billabong High International School, Vadodara.">
-  <meta property="og:url" content="https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/">
-  <meta property="og:image" content="https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/assets/paper-plane.webp">
-  <meta property="og:image:alt" content="Yellow paper plane against a cobalt-blue background">
   <title>YES Club | Billabong High International School, Vadodara</title>
   <link rel="canonical" href="https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/">
-  <link rel="icon" href="assets/club-icon.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=20261212-final-core-team">
+  <meta property="og:url" content="https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/">
+  <meta property="og:title" content="YES Club | Billabong High International School, Vadodara">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="The student-run entrepreneurship club of Billabong High International School, Vadodara. We turn business ideas into projects.">
+  <meta property="og:image" content="https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/assets/yes-orbit.png">
+  <meta property="og:image:alt" content="YES with a navy orbit and gold star">
+  <link rel="icon" href="assets/spark.svg">
+  <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="navigation.js"></script>
+  <!--/yes:head-->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -23,80 +28,85 @@
     "name": "Young Entrepreneurs Society",
     "alternateName": "YES",
     "url": "https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/",
-    "logo": "https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/assets/yes-logo.webp",
+    "logo": "https://thakkardhanvin-ops.github.io/entrepreneurial-club-site/assets/yes-orbit.png",
     "description": "The student-run entrepreneurship club of Billabong High International School, Vadodara."
   }
   </script>
-  <script src="members.js?v=20261212-final-core-team" defer></script>
-  <script src="content.js?v=20261212-final-core-team" defer></script>
-  <script src="site.js?v=20261212-final-core-team" defer></script>
+  <script defer src="members.js"></script>
+  <script defer src="content.js"></script>
+  <script defer src="flight.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="practice.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body data-analytics="8d6027132e9e419c97130216054c6ab9">
+  <!--yes:header-->
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header" id="top">
-    <div class="frame header-inner">
-      <a class="brand header-brand" href="#top">
-        <img src="assets/yes-logo.webp" width="640" height="640" alt="Young Entrepreneurs Society (YES)">
-        <span class="header-school">BBHIS Vadodara</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#projects">Projects</a>
-        <a href="#story">Story</a>
-        <a href="#members">Members</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#resources">Resources</a>
-        <a href="blog/">Blog</a>
-        <a href="news/">News</a>
+    <div class="frame head">
+      <a class="brand" href="#top"><span class="brand-mark"><img src="assets/yes-orbit.webp" width="672" height="336" alt="Young Entrepreneurs Society (YES)"></span><span>BBHIS Vadodara</span></a>
+      <button type="button" class="menu" aria-expanded="false" aria-label="Open navigation" aria-controls="nav"><span></span><span></span></button>
+      <nav aria-label="Main navigation" id="nav">
+      <a href="#projects">Projects</a>
+      <a href="#story">Story</a>
+      <a href="#members">Members</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#resources">Resources</a>
+      <a href="blog/">Blog</a>
+      <a href="news/">News</a>
       </nav>
-      <a class="header-contact" href="#contact">Contact</a>
+      <a class="header-contact button" href="#contact">Contact</a>
     </div>
   </header>
-
+  <!--/yes:header-->
   <main id="main" tabindex="-1">
-    <section class="hero-band" aria-labelledby="hero-title">
-      <div class="hero frame">
-        <div class="hero-copy">
-          <p class="eyebrow" data-club-name>Young Entrepreneurs Society</p>
-          <h1 id="hero-title">Every venture starts with <em>an idea.</em></h1>
-          <p class="hero-intro" id="hero-intro">The student-run entrepreneurship club of Billabong High International School, Vadodara. We turn business ideas into projects.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#projects">Explore our projects</a>
-            <a class="text-link" id="hero-join" href="#contact">Get involved</a>
-            <small class="muted" id="registration-eligibility" hidden>Open to students in Grades 7–12.</small>
-          </div>
+  <section class="hero" aria-labelledby="headline">
+    <div class="frame inner">
+      <p class="club marker" data-club-name>Young Entrepreneurs Society</p>
+      <h1 id="headline"><span>Every venture</span> <span>starts with</span> <span>an idea.</span></h1>
+      <div class="details">
+        <p id="hero-intro" class="intro">The student-run entrepreneurship club of Billabong High International School, Vadodara. We turn business ideas into projects.</p>
+        <div class="actions">
+          <a class="projects button primary" href="#projects">Explore our projects</a>
+          <a class="join button" id="hero-join" href="#contact">Join YES</a>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <img src="assets/paper-plane.webp" width="1200" height="800" alt="" fetchpriority="high">
-        </div>
+        <p id="registration-eligibility" class="grades">Open to students in Grades 7–12.</p>
       </div>
-      <section class="upcoming frame" aria-labelledby="upcoming-title">
-        <div class="upcoming-card">
-          <h2 id="upcoming-title">What’s next</h2>
-          <div class="upcoming-detail" id="upcoming-detail">
-            <p class="muted">No upcoming events announced yet.</p>
-          </div>
-        </div>
-      </section>
-    </section>
-
-    <section class="projects section" id="projects" aria-labelledby="projects-title">
+      <div class="landscape" aria-hidden="true"></div><button class="launch" aria-label="Launch the paper plane over Vadodara">
+        <svg viewBox="0 0 440 280" aria-hidden="true">
+         <path d="M6 40 433 7 118 129Z" fill="#143364"/>
+         <path d="M118 129 433 7 132 269Z" fill="#011436"/>
+         <path d="M433 7 132 269 184 151Z" fill="#feba19"/>
+         <path d="M433 7 6 40 118 129 14 42Z" fill="#8ba1b6"/>
+         <path d="M433 7 157 137 267 258Z" fill="#062557"/>
+         <path d="M433 7 157 137 267 258 166 139Z" fill="#1e4171"/>
+        </svg></button>
+    </div>
+  </section>
+  <section class="upcoming" id="upcoming" aria-labelledby="upcoming-title">
+    <div class="frame notice">
+      <h2 id="upcoming-title">What’s next</h2><span aria-hidden="true"></span>
+      <div id="upcoming-detail"><p>No upcoming events announced yet.</p></div>
+      <button id="practice-start" class="button" aria-haspopup="dialog" hidden>Try a 60-second pitch</button>
+    </div>
+  </section>
+  <section class="project-section section" id="projects" aria-labelledby="projects-title">
       <div class="frame">
-        <h2 id="projects-title">Past projects</h2>
+        <div class="project-heading"><h2 id="projects-title">Past projects</h2><nav aria-label="Jump to a project" id="project-index"></nav></div>
         <div class="project-list" id="project-list"></div>
       </div>
     </section>
 
-    <section class="story section frame" id="story" aria-labelledby="story-title">
+    <section class="story section" id="story" aria-labelledby="story-title"><div class="story-layout frame">
       <div>
-        <p class="eyebrow">Our story</p>
-        <h2 id="story-title">How it began</h2>
+        <p class="marker">Our story</p>
+        <h2 id="story-title">How it began</h2><img src="assets/sketchbook.svg" alt="" width="420" height="275" loading="lazy">
       </div>
-      <div class="story-copy" id="story-content"></div>
+      <div class="story-copy" id="story-content"></div></div>
     </section>
 
     <section class="people section" id="members" aria-labelledby="members-title">
       <div class="frame">
-        <p class="eyebrow">Our members</p>
+
         <h2 id="members-title">Meet the club</h2>
         <div id="member-groups" class="member-groups"></div>
       </div>
@@ -105,8 +115,8 @@
     <section class="milestones section" id="achievements" aria-labelledby="achievements-title">
       <div class="frame milestones-inner">
         <div>
-          <p class="eyebrow">Achievements</p>
-          <h2 id="achievements-title">Club milestones</h2>
+          <p class="marker">Achievements</p>
+          <h2 id="achievements-title">Club milestones</h2><img src="assets/cup.svg" alt="" width="340" height="240" loading="lazy">
         </div>
         <div id="achievement-list"></div>
       </div>
@@ -119,59 +129,63 @@
 
     <section class="section frame last-section" aria-label="Resources and contact">
       <div class="resources" id="resources">
-        <p class="eyebrow">Club resources</p>
-        <h2>Find club links</h2>
+        <h2>Club resources</h2>
         <ul class="resource-list" id="resource-list"></ul>
       </div>
       <div class="contact" id="contact" tabindex="-1">
-        <p class="eyebrow">Contact</p>
+        <p class="marker">Contact</p>
         <h2>Get in touch</h2>
         <p id="contact-message">Ask about joining the club, share a project idea, or get in touch about collaborating.</p>
+        <p class="join-info">Open to students in Grades 7–12.</p>
+        <p class="form-note">Sign in to Google to register. You can use a personal email. A headshot and activity preferences are optional.</p>
         <div class="contact-actions" id="contact-actions"></div>
       </div>
     </section>
-    <noscript><p class="frame noscript">Enable JavaScript to see the club projects, founding story, member profiles, and links.</p></noscript>
+    <noscript><p class="frame noscript">Enable JavaScript for projects, member profiles and interactive features. <a href="https://docs.google.com/forms/d/e/1FAIpQLSca60q4vLIAiV54Oept7ZGSehA7Eof2l6kJyL0H86W6uyAkaw/viewform">YES Member Registration</a></p></noscript>
   </main>
 
+  <dialog id="practice" aria-labelledby="practice-heading">
+    <form method="dialog"><button class="button" autofocus>Close</button></form>
+    <h2 id="practice-heading">Pitch practice</h2>
+    <p>Pick a project and make your case in one minute. Your voice isn’t recorded.</p>
+    <label for="challenge">Project</label>
+    <select id="challenge"></select>
+    <p class="prompt" aria-live="polite"></p>
+    <div class="clock"><span role="timer">1:00</span><span role="status">Ready when you are</span></div>
+    <div class="timer-actions"><button class="button primary" type="button">Start timer</button>
+    <button class="button" type="button">Reset</button></div>
+  </dialog>
   <dialog class="member-profile" id="member-profile" aria-labelledby="member-profile-name">
     <form method="dialog">
-      <button class="button profile-close" type="submit" autofocus>Close</button>
+      <button class="button profile-close" aria-label="Close profile" type="submit" autofocus>Close</button>
     </form>
     <div id="member-profile-content"></div>
   </dialog>
-
+  <dialog id="gallery" aria-labelledby="image-description">
+    <form method="dialog"><button class="button" autofocus>Close</button></form>
+    <figure><img alt=""><figcaption id="image-description"></figcaption></figure>
+    <div><button type="button" class="button" data-step="-1">Previous</button><span aria-live="polite"></span><button type="button" class="button" data-step="1">Next</button></div>
+  </dialog>
+  <!--yes:footer-->
   <footer class="site-footer" id="footer">
-    <div class="frame">
-      <div class="footer-main">
-        <div class="footer-about">
-          <a class="brand footer-brand" href="#top">
-            <img src="assets/yes-logo.webp" width="640" height="640" loading="lazy" alt="Young Entrepreneurs Society (YES)">
-          </a>
-          <p>The student-run entrepreneurship club of Billabong High International School, Vadodara.</p>
-        </div>
-        <nav aria-label="Footer navigation">
-          <h2 class="footer-title">Explore YES</h2>
-          <ul class="footer-links">
-            <li><a href="#projects">Past projects</a></li>
-            <li><a href="#story">Founding story</a></li>
-            <li><a href="#members">Members</a></li>
-            <li><a href="#achievements">Achievements</a></li>
-            <li><a href="#resources">Club resources</a></li>
-          </ul>
-        </nav>
-        <div class="footer-contact">
-          <h2 class="footer-title">Get in touch</h2>
-          <div id="footer-email"></div>
-          <a href="#contact">Contact the club</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
-      </div>
+    <div class="frame footer-main">
+      <div class="footer-about"><a class="brand" href="#top"><span class="brand-mark"><img src="assets/yes-orbit.webp" width="672" height="336" alt="Young Entrepreneurs Society (YES)"></span></a>
+        <p>The student-run entrepreneurship club of Billabong High International School, Vadodara.</p></div>
+      <nav aria-label="Footer navigation"><h2>Explore YES</h2>
+      <div class="footer-links"><a href="#projects">Projects</a>
+      <a href="#story">Story</a>
+      <a href="#members">Members</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#resources">Resources</a>
+      <a href="blog/">Blog</a>
+      <a href="news/">News</a>
+        <a href="#upcoming">What’s next</a></div></nav>
+      <div><h2>Get in touch</h2>
+        <a href="mailto:yesbhisclub@gmail.com">yesbhisclub@gmail.com</a>
+        <a href="#contact">Join YES</a></div>
     </div>
+    <div class="frame footer-bottom"><span>Young Entrepreneurs Society</span><a href="#top">Back to top ↑</a></div>
   </footer>
-  <!-- Cloudflare Web Analytics -->
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
-    data-cf-beacon='{"token":"8d6027132e9e419c97130216054c6ab9"}'></script>
+  <!--/yes:footer-->
 </body>
 </html>
