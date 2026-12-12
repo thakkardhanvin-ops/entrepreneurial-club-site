@@ -1,0 +1,47 @@
+/* Avoid flashing the resting plane before takeoff. Reveal it even if scripting fails. */
+@media (prefers-reduced-motion:no-preference) and (scripting:enabled) {
+  html:has(#signed-early:not([data-ready])) .hero :is(.launch,.club,h1,.details,.landscape){
+    animation:await-flight .75s steps(1,end);
+  }
+  @keyframes await-flight {from{opacity:0}to{opacity:1}}
+}
+/* Keep takeoff visible on narrow windows and shorter phones. */
+@media (min-width:35rem) and (width < 46rem) {
+  .hero .inner{padding-block:clamp(1.75rem,4.8vw,2.5rem) 16vw}
+  .hero .club{font-size:1.38rem}
+  .hero h1{font-size:7.25vw;margin:1rem 0 1.05rem;max-width:55%}
+  .hero .intro{font-size:1rem;max-width:45vw}
+  .hero .actions{margin-top:1.15rem}
+  .hero .actions .button{padding-inline:1em;font-size:.9rem}
+  .hero .actions .join:not(:hover){background:var(--stock)}
+  .hero .landscape{height:62vw}
+  .hero .launch{width:32.5%;right:7.6%;bottom:28.6vw}
+}
+@media (width < 35rem) and (min-aspect-ratio:1/2){
+  .hero .inner{padding-top:clamp(.9rem,3.6svh,1.65rem);padding-bottom:79vw}
+  .hero h1{font-size:clamp(2.4rem,min(12.4vw,6.25svh),4.1rem);margin:.85rem 0 1rem}
+  .hero .club{font-size:1.4rem}
+  .hero .actions{margin-block:1rem .55rem}
+  .hero .intro{line-height:1.38;max-width:45ch}
+}
+@media (max-width:24rem) and (max-height:41rem) {
+  .hero .inner{padding-block:1rem 77vw}
+  .hero .club{margin-bottom:.55rem}
+  .hero h1{font-size:clamp(2.1rem,10.9vw,2.6rem);margin:.55rem 0 .75rem}
+  .hero .intro{font-size:.96rem}
+  .hero .actions{margin-block:.8rem .35rem}
+}
+@media (max-width:21rem) and (max-height:37rem) {
+  .hero .inner{padding-top:.7rem}
+  .hero .intro{font-size:.935rem}
+  .hero h1{margin-bottom:.5rem}
+}
+@media (max-height:28rem) and (min-width:35rem) and (width < 46rem) {
+  .hero .inner{padding-block:1.1rem 13vw}
+  .hero h1{font-size:6.75vw;margin:.75rem 0}
+  .hero .actions{margin-top:.8rem}
+  .hero .landscape{height:59vw}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero .launch:active svg{transform:scale(.98)}
+}

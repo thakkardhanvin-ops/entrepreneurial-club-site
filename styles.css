@@ -96,8 +96,6 @@ dialog .button{font-size:.95rem}
  .button:hover:not(:disabled){transform:translateY(-2px)}
  dialog[open],.opened #nav{animation:unfold .23s ease-out both}
  @keyframes unfold{from{opacity:0;transform:translateY(-.55rem)}}
- @view-transition{navigation:auto}
- ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 }
 @media print{
  .site-header,.site-footer,.back-top,button{display:none}
