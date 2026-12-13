@@ -279,8 +279,7 @@ function renderProject(project,index) {
   const linksInCredits = Boolean(beats.length || presentation);
   body.append(copy);
 
-  const team = (project.team ?? []).filter((name) => name.trim())
-    .map((name) => window.findYesMember(name)?.name ?? name);
+  const team = (project.team ?? []).filter((name) => name.trim());
   if (team.length || presentation || (sourceLink && linksInCredits)) {
     const credits = element("div", "project-credits");
     if (team.length) {
@@ -288,7 +287,9 @@ function renderProject(project,index) {
       for (const name of team) {
         const person = window.findYesMember(name);
         const item = element("li");
-        item.append(person ? memberProfileButton(person,"story-profile-link",name) : name);
+        // Keep the historical credit as text until the directory permits a profile link.
+        item.textContent = person?.name ?? name;
+        if (person?.id) creditLinks.push({ item, id: person.id });
         names.append(item);
       }
       credits.append(element("h4", "", project.teamName || "Project team"), names);
@@ -312,6 +313,8 @@ function renderProject(project,index) {
 
 const memberProfile = document.getElementById("member-profile");
 const memberProfileContent = document.getElementById("member-profile-content");
+const creditLinks = [];
+const directoryUrl = "https://yes-club-blog.yesbhisclub.workers.dev/members/public";
 const projectList = document.getElementById("project-list");
 const projects = (content.projects ?? []).filter((project) => project.title?.trim());
 if (projects.length) {
@@ -348,6 +351,7 @@ function renderMemberPhoto(member) {
     image.height = 300;
     image.loading = "lazy";
     image.decoding = "async";
+    if (source.startsWith(directoryUrl + "/photo/")) image.crossOrigin = "anonymous";
     image.addEventListener("error", () => image.replaceWith(placeholder), { once: true });
     image.src = source;
     photo.append(image);
@@ -469,10 +473,33 @@ function rosterFilters(section, members, cards) {
 }
 
 const groups = document.getElementById("member-groups");
-const profileButtons = new Map();
-for (const group of content.memberGroups) {
-  const members = group.members.filter((member) => member.name?.trim());
-  if (!members.length) continue;
+
+function directoryGroups({ profiles, hidden }) {
+  const excluded = new Set(hidden);
+  const updates = new Map();
+  const additions = [];
+  for (const row of profiles) {
+    const id = row?.id;
+    if (typeof id !== "string" || updates.has(id) || excluded.has(id)) continue;
+    // Accept only the public image endpoint. Never copy response fields into a profile wholesale.
+    const photo = typeof row.photo === "string" && row.photo.startsWith(directoryUrl + "/photo/")
+      && /^[a-f0-9-]{36}(?:\?v=\d+)?$/.test(row.photo.slice((directoryUrl + "/photo/").length)) ? row.photo : "";
+    updates.set(id, photo);
+    if (/^club-[a-f0-9-]{36}$/.test(id) && typeof row.name === "string" && row.name.trim()) {
+      additions.push({ id, name: row.name.trim(), role: "Club Member", photo });
+    }
+  }
+  // Keep the established IDs, spellings, designations and work of the Core Team.
+  const roster = content.memberGroups.map(group => ({
+    title: group.title,
+    members: group.members.filter(member => member.name?.trim() && !excluded.has(member.id))
+      .map(member => updates.has(member.id) ? { ...member, photo: updates.get(member.id) } : member),
+  }));
+  if (additions.length) roster.push({ title: "Club Members", members: additions });
+  return roster;
+}
+
+function renderGroup({title, members}, profileButtons) {
   const section = element("section", "member-group");
   const list = element("ul", "member-grid");
   const cards = members.map(renderMember);
@@ -481,21 +508,59 @@ for (const group of content.memberGroups) {
   });
   list.setAttribute("role", "list");
   list.append(...cards);
-  section.append(element("h3", "", group.title));
-  if (group.title === "Core Team") rosterFilters(section, members, cards);
+  section.append(element("h3", "", title));
+  if (title === "Core Team") rosterFilters(section, members, cards);
   section.append(list);
-  groups.append(section);
+  return section;
 }
 
-const linkedMember = window.findYesMember(new URLSearchParams(location.search).get("member"));
-if (linkedMember?.id) {
-  profileButtons.get(linkedMember.id)?.click();
-  memberProfile.addEventListener("close", () => {
-    const url = new URL(location.href);
-    url.searchParams.delete("member");
-    history.replaceState(null,"",url);
-  },{once:true});
+async function loadDirectory() {
+  const status = element("p", "muted", "Loading member profiles…");
+  status.setAttribute("role", "status");
+  groups.replaceChildren(status);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6000);
+  let directory;
+  try {
+    const response = await fetch(directoryUrl, {
+      credentials: "omit", cache: "no-store", redirect: "error", signal: controller.signal,
+    });
+    if (!response.ok) throw Error();
+    directory = await response.json();
+    if (!Array.isArray(directory?.profiles) || !Array.isArray(directory?.hidden)) throw Error();
+  } catch {
+    // A missing restriction list must never restore a hidden student profile.
+    status.textContent = "The member directory is temporarily unavailable. ";
+    const retry = element("button", "reset", "Try again");
+    retry.type = "button";
+    retry.addEventListener("click", loadDirectory, { once: true });
+    status.append(retry);
+    for (const group of content.memberGroups) {
+      if (group.title === "Mentors & advisors") groups.append(renderGroup(group, new Map()));
+    }
+    return;
+  } finally {
+    clearTimeout(timeout);
+  }
+  const roster = directoryGroups(directory);
+  const profileButtons = new Map();
+  groups.replaceChildren(...roster.filter(group => group.members.length).map(group => renderGroup(group, profileButtons)));
+  for (const { item, id } of creditLinks) {
+    const person = window.findYesMember(id, roster);
+    if (person) item.replaceChildren(memberProfileButton(person, "story-profile-link", person.name));
+  }
+  const key = new URLSearchParams(location.search).get("member");
+  const open = profileButtons.get(key) ?? profileButtons.get(window.findYesMember(key, roster)?.id);
+  if (open && !memberProfile.open) {
+    open.click();
+    memberProfile.addEventListener("close", () => {
+      const url = new URL(location.href);
+      url.searchParams.delete("member");
+      history.replaceState(null, "", url);
+    }, { once: true });
+  }
 }
+loadDirectory();
 
 const achievements = document.getElementById("achievement-list");
 const milestones = content.achievements.filter((entry) => entry.title?.trim());
