@@ -86,6 +86,8 @@ dialog .button{font-size:.95rem}
 @media(min-width:61rem){
  .back-top{display:grid;right:.45rem}
  #nav{display:flex;gap:clamp(1.1rem,2.35vw,2.6rem)}
+ /* Leave room for Dashboard above the compact-menu breakpoint. */
+ #nav.with-dashboard{gap:clamp(.72rem,6vw - 3rem,min(2.35vw,2.6rem))}
  #nav a{border:0;padding-block:1rem}
  .menu{display:none}
  .header-contact{margin:0}
