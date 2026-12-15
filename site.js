@@ -338,11 +338,14 @@ if (paragraphs.length) {
   story.append(emptyState("Founding story coming soon", "We’ll share how the club started and what brought its founding members together."));
 }
 
-function renderMemberPhoto(member) {
+function renderMemberPhoto(member, tag = "div") {
   const initials = member.name.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
-  const placeholder = element("span", "photo-initials", initials);
+  const placeholder = element("span", "photo-initials");
+  // Keep decorative monograms out of the name of the profile button.
+  if (tag === "span") placeholder.dataset.initials = initials;
+  else placeholder.textContent = initials;
   placeholder.setAttribute("aria-hidden", "true");
-  const photo = element("div", "member-photo");
+  const photo = element(tag, "member-photo");
   const source = imageSource(member.photo);
   if (source) {
     const image = element("img");
@@ -368,13 +371,13 @@ function memberDetails(member) {
   ].filter(Boolean);
 }
 
-function memberProfileButton(member, className, label) {
+function memberProfileButton(member, className, label, collection) {
   const open = element("button", className, label);
   open.type = "button";
   open.setAttribute("aria-label", "View profile for " + member.name);
   open.setAttribute("aria-haspopup", "dialog");
   open.setAttribute("aria-controls", memberProfile.id);
-  open.addEventListener("click", () => {
+  function display(member) {
     const heading = element("div", "profile-heading");
     const identity = element("div");
     const name = element("h2", "", member.name);
@@ -399,9 +402,19 @@ function memberProfileButton(member, className, label) {
       const copy = element("button","button","Copy profile link");
       copy.type = "button";
       copy.setAttribute("aria-live","polite");
-      copy.addEventListener("click",()=>window.copyYesLink(copy,new URL("?member="+encodeURIComponent(member.id)+"#members",location.href).href));
+      copy.addEventListener("click", async () => {
+        const url = new URL("?member=" + encodeURIComponent(member.id) + "#members", location.href);
+        await window.copyYesLink(copy, url.href);
+        if (memberProfile.open && copy.isConnected && document.activeElement === document.body) {
+          memberProfile.querySelector(".profile-close").focus({preventScroll:true});
+        }
+      });
       memberProfileContent.append(copy);
     }
+  }
+  open.addEventListener("click", () => {
+    display(member);
+    if (collection?.length > 1) profileNavigation(member, collection, display);
     open.focus({ preventScroll: true });
     memberProfile.showModal();
   });
@@ -474,6 +487,154 @@ function rosterFilters(section, members, cards) {
 
 const groups = document.getElementById("member-groups");
 
+function profileNavigation(member, collection, display) {
+  let index = collection.indexOf(member);
+  const nav = element("div", "yearbook-controls yearbook-profiles");
+  const prev = element("button", "yearbook-prev");
+  const next = element("button", "yearbook-next");
+  const position = element("span", "yearbook-range");
+  position.setAttribute("role", "status");
+  const arrow = document.querySelector("#yearbook-template").content.querySelector(".yearbook-browse svg");
+  const count = () => position.textContent = (index + 1) + " of " + collection.length;
+  function move(step) {
+    index = (index + step + collection.length) % collection.length;
+    display(collection[index]);
+    count();
+    memberProfile.scrollTop = 0;
+  }
+  for (const b of [prev, next]) {
+    b.type = "button";
+    b.setAttribute("aria-label", b === prev ? "Previous profile" : "Next profile");
+    b.append(arrow.cloneNode(true));
+    b.onclick = () => move(b === prev ? -1 : 1);
+  }
+  count();
+  nav.append(prev, position, next);
+  memberProfile.append(nav);
+  memberProfileContent.setAttribute("aria-live", "polite");
+  const keydown = event => {
+    if (!memberProfile.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "ArrowLeft") move(-1);
+    if (event.key === "ArrowRight") move(1);
+  };
+  document.addEventListener("keydown", keydown);
+  memberProfile.addEventListener("close", () => {
+    nav.remove();
+    memberProfileContent.removeAttribute("aria-live");
+    document.removeEventListener("keydown", keydown);
+  }, { once: true });
+}
+
+// Use the same authorised image, initials, profile and copy link as the rest
+// of the public roster. The directory only supplies a name and optional crop.
+function yearbookPerson(member, collection) {
+  const button = memberProfileButton(member, "yearbook-person", "", collection);
+  const [first, ...rest] = member.name.split(/\s+/);
+  const name = element("span", "yearbook-name");
+  name.append(element("span", "", first));
+  if (rest.length) name.append(" ", element("span", "", rest.join(" ")));
+  const photo = renderMemberPhoto(member, "span");
+  photo.setAttribute("aria-hidden", "true");
+  button.append(photo, name);
+  return button;
+}
+
+function searchableYearbook(dialog, browse, members) {
+  const search = dialog.querySelector("input");
+  const list = dialog.querySelector(".yearbook-results");
+  const status = dialog.querySelector(".yearbook-count");
+  const normal = s => s.normalize("NFKC").toLowerCase().trim();
+  const names = members.map(m => normal(m.name));
+  function filter() {
+    const terms = normal(search.value).split(/\s+/);
+    const matches = members.filter((_, i) => terms.every(term => names[i].includes(term)));
+    list.replaceChildren(...matches.map(person => yearbookPerson(person, matches)));
+    status.textContent = matches.length ? matches.length + " of " + members.length + " members" : "No matching members.";
+    if (!matches.length) {
+      const clear = element("button", "text-link", "Clear search");
+      clear.type = "button";
+      clear.onclick = () => { search.value = ""; filter(); search.focus(); };
+      list.append(clear);
+    }
+    list.scrollTop = 0;
+  }
+  search.addEventListener("input", filter);
+  browse.querySelector("span").textContent = "View all " + members.length;
+  browse.onclick = () => {
+    browse.focus({ preventScroll: true });
+    search.value = "";
+    filter();
+    dialog.showModal();
+  };
+  dialog.addEventListener("close", () => list.replaceChildren());
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+  });
+}
+
+function yearbook(members, key) {
+  const section = document.getElementById("yearbook-template").content.firstElementChild.cloneNode(true);
+  const row = section.querySelector(".yearbook-row");
+  const controls = section.querySelector(".yearbook-controls");
+  const browse = section.querySelector(".yearbook-browse");
+  const directory = section.querySelector("dialog");
+  const arrow = browse.querySelector("svg");
+  if (members.length > 1) searchableYearbook(directory, browse, members);
+  else { browse.remove(); directory.remove(); }
+  if (!members.length) {
+    row.replaceWith(element("p", "muted yearbook-empty", "Member profiles will appear here once they’re approved for the website."));
+    controls.remove();
+    return { section };
+  }
+
+  const current = members.find(m => m.id === key) ?? window.findYesMember(key, [{members}]);
+  let offset = Math.max(0, members.indexOf(current));
+  let size = 0;
+  const range = controls.querySelector(".yearbook-range");
+  const prev = controls.querySelector(".yearbook-prev");
+  const next = controls.querySelector(".yearbook-next");
+  prev.append(arrow.cloneNode(true));
+  next.append(arrow.cloneNode(true));
+  function paint(step = 0) {
+    const width = groups.clientWidth;
+    const capacity = Math.min(10, Math.max(width < 305 ? 2 : 3, Math.floor(width / 112)));
+    if (size === capacity && !step) return;
+    size = capacity;
+    const pages = Math.ceil(members.length / size);
+    const page = (Math.floor(offset / size) + step + pages) % pages;
+    offset = page * size;
+    const visible = members.slice(offset, offset + size);
+    row.style.setProperty("--slots", size);
+    row.replaceChildren(...visible.map(member => yearbookPerson(member, members)));
+    controls.hidden = pages < 2;
+    const end = offset + visible.length;
+    range.textContent = (offset + 1) + "–" + end + " of " + members.length;
+    controls.style.setProperty("--progress", (100 * end / members.length) + "%");
+    if (step && row.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      row.animate([{ opacity: .4, transform: "translateX(" + (step * 10) + "px)" },
+        { opacity: 1, transform: "none" }], { duration: 190 });
+    }
+  }
+  prev.onclick = () => paint(-1);
+  next.onclick = () => paint(1);
+  // No wheel listener or preventDefault. Vertical gestures scroll to Achievements.
+  let start;
+  row.addEventListener("touchstart", e => { start = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+  row.addEventListener("touchcancel", () => { start = null; }, {passive:true});
+  row.addEventListener("touchend", e => {
+    if (!start || controls.hidden) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(45, 1.8 * Math.abs(dy))) paint(dx < 0 ? 1 : -1);
+  }, {passive:true});
+  paint();
+  new ResizeObserver(() => paint()).observe(groups);
+  return { section, requested: current && row.children[members.indexOf(current) - offset] };
+}
+
 function directoryGroups({ profiles, hidden }) {
   const excluded = new Set(hidden);
   const updates = new Map();
@@ -495,8 +656,7 @@ function directoryGroups({ profiles, hidden }) {
     members: group.members.filter(member => member.name?.trim() && !excluded.has(member.id))
       .map(member => updates.has(member.id) ? { ...member, photo: updates.get(member.id) } : member),
   }));
-  if (additions.length) roster.push({ title: "Club Members", members: additions });
-  return roster;
+  return { roster, additions };
 }
 
 function renderGroup({title, members}, profileButtons) {
@@ -542,15 +702,22 @@ async function loadDirectory() {
   } finally {
     clearTimeout(timeout);
   }
-  const roster = directoryGroups(directory);
+  const { roster, additions } = directoryGroups(directory);
   const profileButtons = new Map();
+  const key = new URLSearchParams(location.search).get("member");
+  const book = document.getElementById("yearbook-template") && yearbook(additions, key);
+  // Older cached HTML can still use the existing profile layout.
+  if (!book && additions.length) roster.push({title:"Club Members", members:additions});
   groups.replaceChildren(...roster.filter(group => group.members.length).map(group => renderGroup(group, profileButtons)));
+  if (book) groups.append(book.section);
   for (const { item, id } of creditLinks) {
     const person = window.findYesMember(id, roster);
     if (person) item.replaceChildren(memberProfileButton(person, "story-profile-link", person.name));
   }
-  const key = new URLSearchParams(location.search).get("member");
-  const open = profileButtons.get(key) ?? profileButtons.get(window.findYesMember(key, roster)?.id);
+  const open = profileButtons.get(key) ?? profileButtons.get(window.findYesMember(key, roster)?.id) ?? book?.requested;
+  if (book && (location.hash === "#club-members" || open && open === book.requested)) {
+    book.section.scrollIntoView({block:"center",behavior:"instant"});
+  }
   if (open && !memberProfile.open) {
     open.click();
     memberProfile.addEventListener("close", () => {

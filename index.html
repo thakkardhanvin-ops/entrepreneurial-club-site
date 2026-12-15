@@ -167,6 +167,40 @@
     <div class="timer-actions"><button class="button primary" type="button">Start timer</button>
     <button class="button" type="button">Reset</button></div>
   </dialog>
+  <template id="yearbook-template">
+    <section id="club-members" aria-labelledby="yearbook-title">
+      <div class="yearbook-head">
+        <h3 id="yearbook-title">Club Members</h3>
+        <svg class="yearbook-route" aria-hidden="true" viewBox="0 0 240 84" fill="none">
+          <path d="M1 59C57 7 119 95 140 51C153 20 93 18 113 49S179 57 211 22" stroke="currentColor" stroke-dasharray="5 5" stroke-width="1.7"/>
+          <path fill="#feba19" d="m192 17 45-14-17 41-8-17-5 7-1-12Z"/><path fill="#a66a00" d="m206 22 31-19-25 24-5 7Z"/>
+        </svg>
+        <button class="button primary yearbook-browse" type="button" aria-haspopup="dialog" aria-controls="yearbook-directory">
+          <span>View all</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="yearbook-row"></div>
+      <div class="yearbook-controls">
+        <span class="yearbook-progress" aria-hidden="true"></span>
+        <button class="yearbook-prev" type="button" aria-label="Previous members"></button>
+        <span class="yearbook-range" role="status"></span>
+        <button class="yearbook-next" type="button" aria-label="Next members"></button>
+      </div>
+      <dialog id="yearbook-directory" aria-labelledby="directory-title">
+        <form method="dialog">
+          <h2 id="directory-title">Club Members</h2>
+          <button class="button" type="submit" aria-label="Close directory">Close</button>
+        </form>
+        <label class="yearbook-search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="Search Club Members" placeholder="Find a member" autocomplete="off">
+        </label>
+        <p class="yearbook-count" role="status"></p>
+        <div class="yearbook-results"></div>
+      </dialog>
+    </section>
+  </template>
   <dialog class="member-profile" id="member-profile" aria-labelledby="member-profile-name">
     <form method="dialog">
       <button class="button profile-close" aria-label="Close profile" type="submit" autofocus>Close</button>

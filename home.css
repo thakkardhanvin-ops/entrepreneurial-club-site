@@ -129,6 +129,71 @@ summary::-webkit-details-marker{display:none}
 .member-bio,.contributions,#member-profile-content>.button{margin-top:1.45rem}
 .contributions h3{font-size:1.3rem;margin-bottom:.55rem}
 .contributions a{min-height:2.75rem;display:flex;align-items:center}
+/* The Yearbook keeps a single row in the page flow at every roster size. */
+#club-members{margin-top:clamp(2rem,3.6vw,4rem)}
+.yearbook-head,.yearbook-controls,#yearbook-directory form{display:flex;align-items:center;gap:1rem}
+.yearbook-head,#yearbook-directory form{justify-content:space-between}
+.yearbook-head{padding-bottom:1rem}
+.yearbook-route{width:clamp(7rem,15vw,12rem);height:3.5rem;color:#866435;margin-right:auto}
+.yearbook-browse{gap:.7rem;padding:.66rem 1.18rem;white-space:nowrap}
+.yearbook-row,.yearbook-empty{border-top:1px solid var(--rule)}
+.yearbook-empty{padding-top:1rem}
+.yearbook-row{display:grid;grid-template-columns:repeat(var(--slots),minmax(0,1fr));padding:1.8rem 0 1.35rem;touch-action:pan-y pinch-zoom}
+.yearbook-person{display:flex;align-items:center;min-width:0;text-align:left;font-weight:630;line-height:1.23;gap:.7rem}
+.yearbook-row .yearbook-person{flex-direction:column;text-align:center;font-size:clamp(.94rem,1.12vw,1.1rem);font-weight:700;gap:.88rem}
+.yearbook-row .yearbook-name{display:block;width:100%;padding:0 .25rem;min-height:2.5em}
+.yearbook-row .yearbook-name span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.yearbook-row .yearbook-name span+span{font-size:.92em;font-weight:520;color:var(--muted)}
+.yearbook-person .member-photo{outline:1px solid #021a4620;outline-offset:-1px;flex:none}
+.yearbook-person .photo-initials::before{content:attr(data-initials)}
+.yearbook-row .member-photo{width:clamp(60px,5.8vw,83px);max-width:90%}
+.yearbook-person:is(:hover,:focus-visible) .member-photo{box-shadow:0 0 0 2px var(--stock),0 0 0 5px var(--gold);transform:translateY(-2px)}
+.yearbook-person:is(:hover,:focus-visible) .yearbook-name{text-decoration:underline;text-underline-offset:3px}
+.yearbook-progress{height:3px;border-radius:20px;background:#e7dace;flex:1;margin-right:.6rem}
+.yearbook-progress::after{content:"";display:block;border-radius:20px;height:100%;background:#dfa00a;width:var(--progress)}
+.yearbook-prev,.yearbook-next{display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;flex:none;width:44px;height:44px}
+.yearbook-prev svg{transform:rotate(180deg)}
+.yearbook-prev:hover,.yearbook-next:hover{background:var(--ink);color:var(--stock)}
+.yearbook-range,.yearbook-count{font-weight:620;font-size:.9rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.yearbook-range{min-width:6.2rem;text-align:center}
+.yearbook-profiles{justify-content:space-between;margin-top:1.4rem;border-top:1px solid var(--rule);padding-top:1rem}
+#yearbook-directory[open]{display:flex;flex-direction:column;width:min(94%,55rem);height:min(45rem,88dvh);padding:clamp(1rem,2.6vw,2rem);border-top:7px solid var(--gold);gap:.85rem}
+#yearbook-directory h2{font-size:clamp(1.6rem,3.2vw,2.35rem)}
+#yearbook-directory form .button{flex:none;white-space:nowrap}
+.yearbook-search{position:relative;display:block}
+.yearbook-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.yearbook-search input{padding-left:2.9rem;border-radius:30px;background:white}
+.yearbook-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));overflow-y:auto;overscroll-behavior:contain;padding:6px;gap:0 .5rem;align-content:start}
+.yearbook-results .yearbook-person{min-height:69px;border-top:1px solid var(--rule);padding:.5rem}
+.yearbook-results .member-photo{width:43px}
+.yearbook-results .photo-initials{font-size:1rem}
+.yearbook-results .text-link{min-height:44px;grid-column:1/-1}
+@media(prefers-reduced-motion:no-preference){
+ .yearbook-person .member-photo{transition:transform .2s ease,box-shadow .2s}
+ .yearbook-browse svg{transition:transform .2s}
+ .yearbook-browse:hover svg{transform:translateX(3px)}
+ .yearbook-progress::after{transition:width .3s}
+}
+@media(max-width:45rem){
+ .yearbook-head,.yearbook-controls{gap:.55rem}
+ .yearbook-route{display:none}
+ .yearbook-row{padding:1.35rem 0}
+ .yearbook-row .member-photo{width:clamp(54px,16vw,74px)}
+ .yearbook-range{min-width:5.55rem;font-size:.85rem}
+ .yearbook-browse{padding:.63rem .8rem;font-size:.9rem;gap:6px}
+ .yearbook-browse svg{width:16px}
+}
+@media(max-width:29rem){
+ .yearbook-head h3{font-size:clamp(1.3rem,6.25vw,1.65rem)}
+ .yearbook-browse{font-size:.85rem;padding-inline:.7rem}
+ .yearbook-results{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:23rem){
+ .yearbook-browse svg{display:none}
+ #yearbook-directory form{gap:.4rem}
+ #yearbook-directory h2{font-size:1.22rem}
+ #yearbook-directory form .button{padding-inline:.65rem}
+}
 .milestones-inner{align-items:center}
 .milestones .marker,.achievement-date{color:var(--gold)}
 .achievement-items,.resource-list,#testimonial-list{padding:0;list-style:none}
