@@ -706,10 +706,15 @@ async function loadDirectory() {
   const profileButtons = new Map();
   const key = new URLSearchParams(location.search).get("member");
   const book = document.getElementById("yearbook-template") && yearbook(additions, key);
-  // Older cached HTML can still use the existing profile layout.
-  if (!book && additions.length) roster.push({title:"Club Members", members:additions});
-  groups.replaceChildren(...roster.filter(group => group.members.length).map(group => renderGroup(group, profileButtons)));
-  if (book) groups.append(book.section);
+  // Keep the same reading and keyboard order even with older cached HTML.
+  const sections = roster.filter(group => group.members.length);
+  const mentors = sections.findIndex(group => group.title === "Mentors & advisors");
+  const rendered = sections.map(group => renderGroup(group, profileButtons));
+  if (book || additions.length) {
+    const club = book?.section ?? renderGroup({ title: "Club Members", members: additions }, profileButtons);
+    rendered.splice(mentors < 0 ? rendered.length : mentors, 0, club);
+  }
+  groups.replaceChildren(...rendered);
   for (const { item, id } of creditLinks) {
     const person = window.findYesMember(id, roster);
     if (person) item.replaceChildren(memberProfileButton(person, "story-profile-link", person.name));
