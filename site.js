@@ -368,10 +368,10 @@ function renderMemberPhoto(member, tag = "div") {
   return photo;
 }
 
-function memberDetails(member) {
+function memberDetails(member, showDepartment = true) {
   return [
     member.role?.trim() && element("p", "muted", member.role),
-    member.department?.trim() && element("p", "member-department", member.department),
+    showDepartment && member.department?.trim() && element("p", "member-department", member.department),
   ].filter(Boolean);
 }
 
@@ -425,68 +425,136 @@ function memberProfileButton(member, className, label, collection) {
   return open;
 }
 
-function renderMember(member) {
+function renderMember(member, { compact = false } = {}) {
   const card = element("li", "member-card");
   const info = element("div", "member-info");
-  const details = memberDetails(member);
+  const details = memberDetails(member, !compact);
   info.append(element("h4", "", member.name), ...details);
   if (!details.length) info.append(element("p", "muted", "Role coming soon"));
   card.append(renderMemberPhoto(member), info, memberProfileButton(member, "member-open", "View profile"));
   return card;
 }
 
-function rosterFilters(section, members, cards) {
-  const controls = element("div", "member-filters");
-  const searchLabel = element("label");
-  const searchText = element("span", "", "Search Core Team");
-  searchText.id = "member-search-label";
-  const search = element("input");
-  search.type = "search";
-  search.placeholder = "Name, role or department";
-  search.setAttribute("aria-labelledby", searchText.id);
-  searchLabel.append(searchText, search);
-
-  const departmentLabel = element("label");
-  const departmentText = element("span", "", "Department");
-  departmentText.id = "member-department-label";
-  const department = element("select");
-  department.setAttribute("aria-labelledby", departmentText.id);
-  const all = element("option", "", "All departments");
-  all.value = "";
-  department.append(all);
-  for (const name of new Set(members.map((member) => member.department).filter(Boolean))) {
-    department.append(element("option", "", name));
-  }
-  departmentLabel.append(departmentText, department);
-  controls.append(searchLabel, departmentLabel);
-  const reset = element("button","reset","Clear filters");
-  reset.type = "button";
-  reset.addEventListener("click", () => { search.value = department.value = ""; filter(); search.focus(); });
-
-  const count = element("p", "muted member-count");
-  count.setAttribute("role", "status");
-  const searchableText = members.map((member) =>
-    [member.name, member.role, member.department].filter(Boolean).join(" ").toLowerCase()
-  );
-
-  function filter() {
-    const terms = search.value.toLowerCase().trim().split(/\s+/);
-    let shown = 0;
-    members.forEach((member, index) => {
-      const matches = (!department.value || member.department === department.value)
-        && terms.every((term) => searchableText[index].includes(term));
-      cards[index].hidden = !matches;
-      if (matches) shown++;
+// Let the initial deep link settle without a second smooth scroll when the
+// roster arrives. Subsequent clicks still use the site's normal motion.
+if (location.hash === '#members') {
+  document.documentElement.classList.add('initial-roster');
+  window.addEventListener('load', async () => {
+    await document.fonts.ready;
+    requestAnimationFrame(() => {
+      if (location.hash === '#members') document.getElementById('members').scrollIntoView({behavior:'instant'});
+      requestAnimationFrame(() => document.documentElement.classList.remove('initial-roster'));
     });
-    reset.hidden = !search.value && !department.value;
-    count.textContent = shown ? `${shown} of ${members.length} members` : "No Core Team members match.";
+  }, {once:true});
+}
+
+function renderCoreTeam(members, profileButtons) {
+  // The shared roster still owns every record. Only the order within a group
+  // depends on these IDs. New members retain their order from the roster.
+  const order = new Map([
+    'bhavishna','dhanvin','akshara','avirbhav','jenny','ryan',
+    'aadya','hansika','shriyansh','zainab','mayur','lavanya','pranati',
+    'ayushi','ananya','janvi','khushi'
+  ].map((id,i)=>[id,i]));
+  const groups = ['Directors','Chiefs','Heads'].map(title=>({
+    title, key:title.toLowerCase(), people:[]
+  }));
+  const rank = person => order.get(person.id) ?? Infinity;
+  for (const person of [...members].sort((a,b)=>rank(a)-rank(b))) {
+    const designation = person.role?.match(/\b(director|chief|head)\b/i)?.[1];
+    const group = groups.find(g => g.key === designation?.toLowerCase() + 's');
+    if (!group) {
+      console.error('Review the Core Team roster for a designation outside Directors, Chiefs and Heads.');
+      continue;
+    }
+    group.people.push(person);
   }
-  search.addEventListener("input", filter);
-  department.addEventListener("change", filter);
-  filter();
-  const meta = element("div","member-meta");
-  meta.append(count,reset);
-  section.append(controls, meta);
+  const section = element('section','member-group core');
+  section.id='core-team';
+  section.setAttribute('aria-labelledby','core-title');
+  const head = element('div','core-intro');
+  const title=element('h3','', 'Core Team');
+  title.id='core-title';
+  head.append(title);
+  const mark=element('img','core-flight');
+  mark.src = assetUrl("assets/core-flight.svg");
+  mark.width=494; mark.height=139; mark.alt='';
+  head.append(mark);
+  const label = document.getElementById('members-title');
+  label.classList.add('marker');
+  const switcher=element('div','core-tabs');
+  switcher.setAttribute('role','tablist');
+  switcher.setAttribute('aria-labelledby',title.id);
+  const board=element('div','core-board');
+  section.append(head,switcher,board);
+  const wide=matchMedia('(min-width: 57rem)');
+  let active=0;
+
+  function select(index,focus=false) {
+    active=index;
+    switcher.hidden=wide.matches;
+    for (const [i,group] of groups.entries()) {
+      const {tab, column,heading}=group;
+      tab.setAttribute('aria-selected',String(index===i));
+      tab.tabIndex=index===i?0:-1;
+      column.hidden=!wide.matches&&index!==i;
+      column.setAttribute('aria-labelledby',wide.matches?heading.id:tab.id);
+      if(wide.matches) column.removeAttribute('role');
+      else column.setAttribute('role','tabpanel');
+      for(const name of column.querySelectorAll('.member-info h4')) {
+        if(wide.matches) name.setAttribute('aria-level','5');
+        else name.removeAttribute('aria-level');
+      }
+    }
+    if(focus) groups[index].tab.focus({preventScroll:true});
+  }
+  for (const [i,group] of groups.entries()) {
+    const {title,key,people}=group;
+    const tab = group.tab=element('button','core-tab',title);
+    tab.type='button';
+    tab.id='tab-'+key;
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls','core-'+key);
+    tab.addEventListener('click',()=>select(i));
+    tab.addEventListener('keydown',event=>{
+      const n=groups.length;
+      const target={ArrowRight:(i+1)%n, ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[event.key];
+      if(!Number.isInteger(target)) return;
+      event.preventDefault();
+      select(target,true);
+    });
+    switcher.append(tab);
+    const column = group.column=element('section','core-column');
+    column.id='core-'+key;
+    column.dataset.group=key;
+    column.style.setProperty('--core-rows',String(people.length+1));
+    const cap=element('div','core-cap');
+    const heading=group.heading=element('h4','',title);
+    heading.id='title-'+key;
+    const count=element('span','core-count',String(people.length));
+    cap.append(heading,count);
+    const list=element('ul','core-list');
+    list.setAttribute('role','list');
+    for (const member of people) {
+      const card = renderMember(member, { compact: true });
+      card.dataset.member=member.id;
+      const button=card.querySelector('.member-open');
+      // A link from the Blog or a project can point to a non-default tab.
+      button.addEventListener('click',()=>select(i),{capture:true});
+      profileButtons.set(member.id,button);
+      list.append(card);
+    }
+    column.append(cap,list);
+    board.append(column);
+  }
+  wide.addEventListener('change',()=>{
+    const focused = groups.findIndex(group=>group.column.contains(document.activeElement));
+    const fromTabs=switcher.contains(document.activeElement);
+    select(focused<0?active:focused);
+    if(fromTabs&&wide.matches) groups[active].column.querySelector('.member-open')?.focus({preventScroll:true});
+  });
+  select(0);
+  return section;
 }
 
 const groups = document.getElementById("member-groups");
@@ -664,16 +732,16 @@ function directoryGroups({ profiles, hidden }) {
 }
 
 function renderGroup({title, members}, profileButtons) {
+  if (title === "Core Team") return renderCoreTeam(members, profileButtons);
   const section = element("section", "member-group");
   const list = element("ul", "member-grid");
-  const cards = members.map(renderMember);
+  const cards = members.map(member => renderMember(member));
   members.forEach((member, index) => {
     if (member.id) profileButtons.set(member.id, cards[index].querySelector(".member-open"));
   });
   list.setAttribute("role", "list");
   list.append(...cards);
   section.append(element("h3", "", title));
-  if (title === "Core Team") rosterFilters(section, members, cards);
   section.append(list);
   return section;
 }
