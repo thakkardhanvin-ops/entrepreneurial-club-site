@@ -26,12 +26,16 @@ function webUrl(value) {
   }
 }
 
+// Keep private preview paths and already-versioned directory photos intact.
+const release = new URL(document.currentScript.src).searchParams.get("v");
+const assetUrl = path => /^[0-9a-f]{40}$/.test(release) ? path + "?v=" + release : path;
+
 function imageSource(value) {
-  return webUrl(value) || (/^assets\/[\w./-]+$/.test(value) ? value : "");
+  return webUrl(value) || (/^assets\/[\w./-]+$/.test(value) ? assetUrl(value) : "");
 }
 
 function documentUrl(value) {
-  return webUrl(value) || (/^assets\/[\w-]+\.pdf$/i.test(value) ? value : "");
+  return webUrl(value) || (/^assets\/[\w-]+\.pdf$/i.test(value) ? assetUrl(value) : "");
 }
 
 function link(label, href, className) {

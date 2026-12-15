@@ -27,10 +27,10 @@
 .brief-card-title{font-size:clamp(1.34rem,1.85vw,2rem);line-height:1.15;letter-spacing:-.02em;text-wrap:pretty}
 .brief-visual{position:relative;isolation:isolate;background:#eed9bb;overflow:hidden;aspect-ratio:16/9;width:100%;border-radius:.55rem}
 .brief-visual img{width:100%;height:100%;object-fit:contain;background:var(--pale);position:absolute;inset:0}
-.brief-motif{position:absolute;inset:0;display:grid;place-items:center;background:url(../assets/paper.svg) center/auto 86% no-repeat}
+.brief-motif{position:absolute;inset:0;display:grid;place-items:center;background:url(../assets/paper.svg?v=$Format:%H$) center/auto 86% no-repeat}
 [data-topic=tech] .brief-visual,[data-topic=research] .brief-visual{background:#e0e9f5}
 [data-topic=markets] .brief-visual{background:#ffdf8e}
-[data-topic=policy] .brief-motif{background-image:url(../assets/letter.svg)}
+[data-topic=policy] .brief-motif{background-image:url(../assets/letter.svg?v=$Format:%H$)}
 .brief-visual-mark,.brief-feature-label{position:absolute;top:.8rem;left:.8rem;padding:.3rem .7rem;background:var(--stock);color:var(--ink);font-weight:680;border-radius:.3rem;font-size:.92rem}
 .brief-visual.has-cover :is(.brief-visual-mark,.brief-feature-label,.brief-motif){display:none}
 .brief-feature-label{background:var(--gold)}

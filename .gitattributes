@@ -1,0 +1,7 @@
+# GitHub Pages assembles the public site with git archive HEAD.
+# Stamp the same public commit ID in the release marker and local asset URLs.
+.gitattributes export-ignore
+release.json export-subst
+*.html export-subst
+*.css export-subst
+*.js export-subst

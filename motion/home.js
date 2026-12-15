@@ -1,8 +1,8 @@
-import {session, start} from './paper.js';
-import ink,{stillSignature} from './ink.js';
-import log from './log.js';
-import pilot from './pilot.js';
-import lift from './lift.js';
+import {session, start} from './paper.js?v=$Format:%H$';
+import ink,{stillSignature} from './ink.js?v=$Format:%H$';
+import log from './log.js?v=$Format:%H$';
+import pilot from './pilot.js?v=$Format:%H$';
+import lift from './lift.js?v=$Format:%H$';
 
 // One plane from arrival to signature to guide. Follow the scroll independently
 // of the tap, including when the visitor starts scrolling before touchdown.

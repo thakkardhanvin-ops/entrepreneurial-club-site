@@ -1,7 +1,7 @@
 /* Paper Route • shared public layout */
-@font-face{font-family:Sans;src:url(assets/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:Marker;src:url(assets/caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:Grotesk;src:url(assets/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Sans;src:url(assets/instrument-sans.woff2?v=$Format:%H$) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Marker;src:url(assets/caveat.woff2?v=$Format:%H$) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Grotesk;src:url(assets/bricolage-grotesque.woff2?v=$Format:%H$) format("woff2");font-weight:200 800;font-display:swap}
 :root{--ink:#021a46;--stock:#fef9f5;--tan:#d6b58b;--gold:#feba19;--pale:#faebd5;--muted:#445571;--rule:#021a4635;--pad:5.4vw;--section:clamp(3.4rem,7vw,8rem);--display:Grotesk,Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
